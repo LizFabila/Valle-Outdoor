@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>@yield('titulo', 'Panel') | Admin Valle Outdoor</title>
+    <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Cinzel:wght@700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ asset('css/base.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/layout.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/admin.css') }}">
+    @stack('estilos')
+    <link rel="stylesheet" href="{{ asset('css/responsive.css') }}">
+</head>
+<body data-portada="0">
+    @include('partials.header')
+
+    <div class="admin">
+        <aside>
+            <small>Panel</small>
+            <a href="{{ route('admin.reservas.index') }}" @class(['activo' => request()->routeIs('admin.reservas.*')])>
+                Pagos y reservas <span class="contador">{{ $pagosPorValidar }}</span>
+            </a>
+            <a href="{{ route('admin.servicios.index') }}" @class(['activo' => request()->routeIs('admin.servicios.*')])>Servicios</a>
+            <a href="{{ route('admin.galeria.index') }}" @class(['activo' => request()->routeIs('admin.galeria.*')])>Galería</a>
+            <form method="POST" action="{{ route('logout') }}">
+                @csrf
+                <button class="salir" type="submit">Cerrar sesión</button>
+            </form>
+        </aside>
+        <main>
+            @yield('contenido')
+        </main>
+    </div>
+
+    @include('partials.flash')
+
+    <script src="{{ asset('js/app.js') }}" defer></script>
+    <script src="{{ asset('js/admin.js') }}" defer></script>
+    @stack('scripts')
+</body>
+</html>

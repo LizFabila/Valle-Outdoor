@@ -1,0 +1,40 @@
+/* =========================================================
+   RESPONSIVO: se carga al final para sobrescribir
+   ========================================================= */
+/* ---------- Responsivo ---------- */
+@media (max-width:1000px){
+  .resenas-grid{grid-template-columns:1fr}
+  .resumen-resenas{position:static}
+  .grid-servicios{grid-template-columns:1fr 1fr}
+  .heroe .lateral{display:none}
+  .heroe .contenedor{grid-template-columns:1fr}
+  .pasos{grid-template-columns:1fr 1fr}
+  .nosotros .contenedor{grid-template-columns:1fr}
+}
+@media (max-width:720px){
+  nav.menu a.ocultable{display:none}
+  nav.menu{gap:.5rem}
+  nav.menu .btn{padding:.45rem .85rem;font-size:.8rem}
+  .logo small{display:none}
+  .grid-servicios,.pasos,.form-grid,.kpis,.validar-grid,.cifras{grid-template-columns:1fr}
+  .tarjeta:first-child{grid-column:auto}
+  .tarjeta{min-height:420px}
+  .paso{border-right:0;border-bottom:1px solid var(--linea);margin:0}
+  footer.sitio .contenedor{grid-template-columns:1fr 1fr}
+  .admin{grid-template-columns:1fr}
+  .admin aside{flex-direction:row;overflow:auto}
+  .admin main{padding:1.2rem}
+  .tabla{overflow-x:auto}
+  .consulta form{flex-direction:column}
+  .lista-resenas{grid-template-columns:1fr}
+  .galeria{grid-template-columns:1fr 1fr;grid-auto-rows:150px}
+  .visor .nav-v{display:none}
+  section.bloque{padding:4.5rem 0}
+  .collage{grid-template-rows:180px 180px}
+}
+
+@media (max-width:720px){
+  .ficha{grid-template-columns:1fr}
+  .logo .marca small{display:none}
+  .pagina-reserva{padding-top:6rem}
+}

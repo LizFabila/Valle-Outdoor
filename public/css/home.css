@@ -1,0 +1,122 @@
+/* =========================================================
+   INICIO: héroe, cinta, catálogo, reseñas, pasos, galería, nosotros y cierre
+   ========================================================= */
+/* ---------- Héroe ---------- */
+.heroe{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden}
+.heroe .foto{position:absolute;inset:0;background:url(../img/actividades/parapente.jpg) center 60%/cover;filter:grayscale(.75) contrast(1.05)}
+.heroe .tinte{position:absolute;inset:0;background:#1E3A2A;mix-blend-mode:color;opacity:.85}
+.heroe .foto::after{content:"";position:absolute;inset:0;background:
+  linear-gradient(90deg,rgba(13,26,19,.94) 0%,rgba(13,26,19,.7) 45%,rgba(13,26,19,.25) 100%),
+  linear-gradient(0deg,var(--dom) 0%,rgba(13,26,19,0) 35%)}
+.curvas{position:absolute;right:-8%;top:50%;transform:translateY(-50%);width:62vw;max-width:900px;opacity:.55;pointer-events:none}
+.curvas path{fill:none;stroke:var(--acc);stroke-width:1.2}
+.heroe .contenedor{position:relative;display:grid;grid-template-columns:1fr auto;align-items:center;gap:2rem}
+.heroe .sobre{font-size:clamp(1.1rem,1.8vw,1.55rem);color:var(--hueso);opacity:.9;margin-bottom:1.2rem;font-weight:500}
+.heroe h1{font-size:clamp(3.4rem,8.4vw,7.6rem);font-weight:700}
+.heroe .bajada{max-width:500px;margin-top:1.8rem;color:var(--salvia);font-size:1.05rem}
+.heroe .lateral{display:flex;align-items:center;gap:2.4rem}
+.heroe .lateral::before{content:"";width:1.5px;height:180px;background:linear-gradient(var(--hueso),transparent);opacity:.6}
+.heroe .acciones{display:flex;gap:1rem;margin-top:2.2rem;flex-wrap:wrap}
+.scroll{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);font-size:.75rem;letter-spacing:.3em;color:var(--salvia);text-transform:uppercase}
+
+/* ---------- Cinta de actividades ---------- */
+.cinta{border-block:1px solid var(--linea);overflow:hidden;padding:1.4rem 0;background:var(--dom)}
+.cinta .pista{display:flex;gap:3rem;width:max-content;animation:correr 40s linear infinite}
+.cinta span{font:700 clamp(2rem,4vw,3.4rem) var(--display);color:transparent;-webkit-text-stroke:1.2px rgba(242,245,239,.45);white-space:nowrap;display:flex;align-items:center;gap:3rem}
+.cinta span::after{content:"";width:12px;height:12px;border-radius:50%;background:var(--acc)}
+@keyframes correr{to{transform:translateX(-50%)}}
+
+/* ---------- Catálogo ---------- */
+.grid-servicios{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.tarjeta{position:relative;border-radius:var(--radio);overflow:hidden;min-height:480px;display:flex;flex-direction:column;justify-content:flex-end;background:var(--sec);isolation:isolate}
+.tarjeta:first-child{grid-column:span 2}
+.tarjeta .img{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform .8s,filter .5s;z-index:-2;filter:saturate(.8)}
+.tarjeta:hover .img{filter:saturate(1)}
+.tarjeta::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(13,26,19,.05) 0%,rgba(13,26,19,.3) 35%,rgba(13,26,19,.85) 62%,rgba(13,26,19,.98) 100%)}
+.tarjeta:hover .img{transform:scale(1.06)}
+.tarjeta .num{position:absolute;top:1.4rem;left:1.6rem;font:700 .9rem var(--display);color:var(--hueso);opacity:.8;letter-spacing:.1em}
+.tarjeta .dur{position:absolute;top:1.2rem;right:1.4rem;border:1px solid rgba(242,245,239,.5);border-radius:999px;padding:.25rem .8rem;font-size:.78rem;backdrop-filter:blur(6px);background:rgba(13,26,19,.3)}
+.tarjeta .cuerpo{padding:1.8rem}
+.tarjeta h3{font-size:clamp(1.8rem,2.6vw,2.4rem);margin-bottom:.6rem}
+.tarjeta p{color:rgba(242,245,239,.75);font-size:.93rem;max-width:460px}
+.tarjeta .pie{display:flex;align-items:center;justify-content:space-between;margin-top:1.4rem;padding-top:1.2rem;border-top:1px solid var(--linea);gap:1rem}
+.precio{font:700 1.6rem var(--display)}
+.precio small{font:400 .78rem 'DM Sans';color:var(--salvia);display:block;letter-spacing:0}
+.cupo{font-size:.8rem;color:var(--salvia)}
+
+/* ---------- Reseñas ---------- */
+.resenas-grid{display:grid;grid-template-columns:340px 1fr;gap:1.6rem;align-items:start}
+.resumen-resenas{background:var(--sec);border-radius:var(--radio);padding:2rem;position:sticky;top:110px}
+.resumen-resenas .nota{font:700 4.6rem var(--display);line-height:1}
+.estrellas{color:var(--acc);letter-spacing:.15em;font-size:1.05rem}
+.estrellas .vacia{color:rgba(242,245,239,.2)}
+.resumen-resenas .total-r{color:var(--salvia);font-size:.9rem;margin:.4rem 0 1.6rem}
+.barra{display:grid;grid-template-columns:14px 1fr 22px;gap:.8rem;align-items:center;font-size:.85rem;color:var(--salvia);margin-bottom:.55rem}
+.barra div{height:8px;border-radius:99px;background:rgba(242,245,239,.1);overflow:hidden}
+.barra div i{display:block;height:100%;background:var(--acc);border-radius:99px}
+.verificado{display:flex;gap:.6rem;align-items:flex-start;margin-top:1.6rem;padding-top:1.4rem;border-top:1px solid var(--linea);font-size:.82rem;color:var(--salvia)}
+.verificado svg{flex-shrink:0;width:18px;height:18px;margin-top:2px}
+.lista-resenas{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+.resena{border:1px solid var(--linea);border-radius:var(--radio);padding:1.8rem;display:flex;flex-direction:column;gap:1rem;transition:.3s}
+.resena:hover{border-color:rgba(168,224,95,.45)}
+.resena .top{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.resena .actividad{font-size:.75rem;border:1px solid var(--linea);border-radius:99px;padding:.2rem .7rem;color:var(--salvia)}
+.resena blockquote{font:500 1.18rem/1.5 var(--display);letter-spacing:-.005em;flex:1}
+.resena blockquote::before{content:"“";color:var(--acc);font-size:2.4rem;line-height:0;vertical-align:-.45em;margin-right:.15em}
+.autor{display:flex;align-items:center;gap:.8rem;padding-top:1rem;border-top:1px solid var(--linea)}
+.autor .ini{width:40px;height:40px;border-radius:50%;background:var(--sec);display:grid;place-items:center;font:700 .9rem var(--display);color:var(--acc)}
+.autor b{display:block;font-size:.92rem}
+.autor span{font-size:.8rem;color:var(--salvia)}
+
+/* ---------- Cómo reservar ---------- */
+.como{position:relative;overflow:hidden;background:var(--sec)}
+.como .fondo{position:absolute;inset:0;background:url(../img/actividades/rio.jpg) center/cover;opacity:.28;filter:grayscale(.3)}
+.como .contenedor{position:relative}
+.pasos{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--linea)}
+.paso{padding:2.2rem 1.8rem 1rem 0;border-right:1px solid var(--linea);margin-right:1.8rem}
+.paso:last-child{border:0;margin:0}
+.paso b{display:block;font:700 4rem var(--display);color:transparent;-webkit-text-stroke:1.2px var(--acc);line-height:1;margin-bottom:1.2rem}
+.paso h4{font-size:1.3rem;margin-bottom:.5rem}
+.paso p{color:rgba(242,245,239,.72);font-size:.92rem}
+
+/* ---------- Galería ---------- */
+.galeria{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:210px;gap:1rem;grid-auto-flow:dense}
+.foto-g.grande{grid-column:span 2;grid-row:span 2}
+.foto-g.alta{grid-row:span 2}
+.foto-g{margin:0;border-radius:18px;overflow:hidden;position:relative;cursor:zoom-in;background:var(--sec)}
+.foto-g img{width:100%;height:100%;object-fit:cover;transition:transform .7s,filter .5s;filter:saturate(.85)}
+.foto-g:hover img{transform:scale(1.05);filter:saturate(1)}
+.foto-g figcaption{position:absolute;inset:auto 0 0 0;padding:2.4rem 1.1rem 1rem;background:linear-gradient(transparent,rgba(13,26,19,.92));font-size:.88rem;opacity:0;transform:translateY(8px);transition:.35s}
+.foto-g figcaption small{display:block;color:var(--acc);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;margin-bottom:.2rem}
+.foto-g:hover figcaption,.foto-g.ver figcaption{opacity:1;transform:none}
+.filtros-g{display:flex;gap:.5rem;flex-wrap:wrap}
+.filtros-g button{border:1px solid var(--linea);background:transparent;border-radius:999px;padding:.45rem 1rem;font:500 .85rem 'DM Sans';cursor:pointer;color:var(--salvia)}
+.filtros-g button.activo{background:var(--acc);border-color:var(--acc);color:var(--dom)}
+.visor{position:fixed;inset:0;background:rgba(5,10,7,.94);z-index:120;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1rem;padding:2rem}
+.visor img{max-width:min(1100px,92vw);max-height:76vh;border-radius:16px}
+.visor p{color:var(--salvia);text-align:center}
+.visor p b{color:var(--hueso);display:block;font:700 1.3rem var(--display)}
+.visor .nav-v{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;border:1px solid var(--linea);background:rgba(13,26,19,.6);color:var(--hueso);font-size:1.4rem;cursor:pointer}
+.visor .nav-v:hover{border-color:var(--acc);color:var(--acc)}
+.visor .ant{left:2rem}.visor .sig{right:2rem}
+.visor .cerrar-v{position:absolute;top:1.5rem;right:1.5rem}
+/* ---------- Nosotros + mascota ---------- */
+.nosotros .contenedor{display:grid;grid-template-columns:1.15fr 1fr;gap:4rem;align-items:center}
+.collage{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:260px 260px;gap:1rem}
+.collage div{border-radius:var(--radio);background-size:cover;background-position:center}
+.collage div:first-child{grid-row:span 2}
+.nosotros p{color:var(--salvia);margin-top:1.4rem}
+.cifras{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2.4rem;border-top:1px solid var(--linea);padding-top:1.8rem}
+.cifras b{display:block;font:700 2.6rem var(--display);color:var(--acc);line-height:1}
+.cifras span{font-size:.85rem;color:var(--salvia)}
+.mascota{margin-top:2.4rem;display:flex;align-items:center;gap:1.2rem;background:var(--sec);border-radius:999px;padding:.6rem 1.6rem .6rem .6rem;width:fit-content}
+.mascota img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid var(--acc)}
+.mascota strong{display:block;font-family:var(--display);font-size:1.05rem}
+.mascota span{font-size:.85rem;color:var(--salvia)}
+
+/* ---------- Banda final ---------- */
+.cierre{position:relative;padding:8rem 0;text-align:center;overflow:hidden}
+.cierre .fondo{position:absolute;inset:0;background:url(../img/actividades/kayak.jpg) center/cover;filter:grayscale(.2)}
+.cierre .fondo::after{content:"";position:absolute;inset:0;background:rgba(13,26,19,.78)}
+.cierre .contenedor{position:relative}
+.cierre h2{font-size:clamp(2.6rem,6vw,5.4rem);margin-bottom:2rem}
