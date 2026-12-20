@@ -20,7 +20,7 @@
                 <div class="fila"><span>Visible</span><span>{{ $servicio->activo ? 'Sí' : 'No' }}</span></div>
                 <div class="fila total"><span>Precio por persona</span><span>{{ pesos($servicio->precio) }}</span></div>
             </div>
-            <p style="color:var(--salvia)">{{ $servicio->descripcion }}</p>
+            <p style="color:var(--gris)">{{ $servicio->descripcion }}</p>
             <p class="aviso"><b>Requisitos:</b> {{ $servicio->requisitos ?: 'Ninguno' }}</p>
         </div>
     </div>

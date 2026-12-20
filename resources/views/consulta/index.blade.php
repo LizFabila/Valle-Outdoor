@@ -11,7 +11,7 @@
     <div class="contenedor consulta">
         <div class="etiqueta-seccion">Mi reserva</div>
         <h2 class="titulo">Consulta tu <span class="lima">reserva</span></h2>
-        <p style="color:var(--salvia);margin-top:1rem">Escribe el folio que recibiste al reservar y el correo con el que te registraste.</p>
+        <p style="color:var(--gris);margin-top:1rem">Escribe el folio que recibiste al reservar y el correo con el que te registraste.</p>
 
         <div class="panel" style="margin-top:2rem">
             <form method="POST" action="{{ route('consulta.buscar') }}" style="margin-top:0">

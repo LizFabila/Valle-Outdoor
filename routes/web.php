@@ -3,9 +3,12 @@
 use App\Http\Controllers\Admin\GaleriaController;
 use App\Http\Controllers\Admin\ReservaController as AdminReservaController;
 use App\Http\Controllers\Admin\ServicioController;
+use App\Http\Controllers\ActividadesController;
 use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\Auth\RegistroController;
 use App\Http\Controllers\ConsultaReservaController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\MisReservasController;
 use App\Http\Controllers\ReservaController;
 use Illuminate\Support\Facades\Route;
 
@@ -14,11 +17,21 @@ use Illuminate\Support\Facades\Route;
 | Sitio público
 |--------------------------------------------------------------------------
 */
-Route::get('/', HomeController::class)->name('home');
+// Lo primero que ve el visitante: el catálogo de actividades.
+// La portada de siempre sigue disponible en /inicio.
+Route::get('/', ActividadesController::class)->name('actividades');
+Route::get('/inicio', HomeController::class)->name('home');
+Route::view('/creditos-fotos', 'creditos')->name('creditos');
 
-Route::get('/servicios/{servicio:slug}/reservar', [ReservaController::class, 'create'])->name('reservas.create');
-Route::post('/servicios/{servicio:slug}/reservar', [ReservaController::class, 'store'])->name('reservas.store');
+// Cualquiera puede consultar horarios disponibles...
 Route::get('/servicios/{servicio:slug}/disponibilidad', [ReservaController::class, 'disponibilidad'])->name('reservas.disponibilidad');
+
+// ...pero reservar exige iniciar sesión o crear una cuenta.
+Route::middleware('auth')->group(function () {
+    Route::get('/servicios/{servicio:slug}/reservar', [ReservaController::class, 'create'])->name('reservas.create');
+    Route::post('/servicios/{servicio:slug}/reservar', [ReservaController::class, 'store'])->name('reservas.store');
+    Route::get('/mis-reservas', MisReservasController::class)->name('mis-reservas');
+});
 
 // Páginas de una reserva concreta: solo con URL firmada.
 Route::middleware('signed')->group(function () {
@@ -32,14 +45,17 @@ Route::post('/mi-reserva', [ConsultaReservaController::class, 'buscar'])->name('
 
 /*
 |--------------------------------------------------------------------------
-| Acceso del administrador
+| Cuentas: clientes y administrador usan el mismo acceso
 |--------------------------------------------------------------------------
 */
 Route::middleware('guest')->group(function () {
-    Route::get('/admin/login', [LoginController::class, 'create'])->name('login');
-    Route::post('/admin/login', [LoginController::class, 'store'])->name('login.store')->middleware('throttle:5,1');
+    Route::get('/ingresar', [LoginController::class, 'create'])->name('login');
+    Route::post('/ingresar', [LoginController::class, 'store'])->name('login.store')->middleware('throttle:5,1');
+    Route::get('/registro', [RegistroController::class, 'create'])->name('registro');
+    Route::post('/registro', [RegistroController::class, 'store'])->name('registro.store')->middleware('throttle:5,1');
 });
-Route::post('/admin/logout', [LoginController::class, 'destroy'])->name('logout')->middleware('auth');
+Route::redirect('/admin/login', '/ingresar');
+Route::post('/salir', [LoginController::class, 'destroy'])->name('logout')->middleware('auth');
 
 /*
 |--------------------------------------------------------------------------

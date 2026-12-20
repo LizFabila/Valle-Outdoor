@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\Enums\EstadoReserva;
 use App\Models\Reserva;
 use App\Models\Servicio;
+use App\Models\User;
 use App\Services\ReservaService;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Storage;
@@ -34,6 +35,7 @@ class ReservaSeeder extends Seeder
 
             Reserva::updateOrCreate(['folio' => 'VO-'.(1001 + $i)], [
                 'servicio_id' => $s[$slug],
+                'user_id' => User::where('email', $correo)->value('id'),
                 'fecha' => now()->addDays($dias)->toDateString(),
                 'horario' => $hora,
                 'personas' => $personas,

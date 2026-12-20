@@ -52,7 +52,7 @@
       if (!f) return;
       if (f.size > 5 * 1024 * 1024) { alert('El archivo supera 5 MB'); input.value = ''; return; }
       const miniatura = f.type.startsWith('image/') ? `<img src="${URL.createObjectURL(f)}" alt="">` : '';
-      texto.innerHTML = `<span class="vista">${miniatura}<span><b style="color:var(--hueso)">${f.name}</b><br>${(f.size / 1024).toFixed(0)} KB · <span class="lima">cambiar archivo</span></span></span>`;
+      texto.innerHTML = `<span class="vista">${miniatura}<span><b style="color:var(--tinta)">${f.name}</b><br>${(f.size / 1024).toFixed(0)} KB · <span class="lima">cambiar archivo</span></span></span>`;
       zona.classList.add('lleno');
       if (boton) boton.disabled = false;
     });

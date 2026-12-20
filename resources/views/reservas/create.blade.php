@@ -15,7 +15,7 @@
             <div class="img" style="background-image:url('{{ $servicio->imagen_url }}')"></div>
             <small>Reservar</small>
             <h3>{{ $servicio->nombre }}</h3>
-            <a href="{{ route('home') }}#servicios" class="volver" aria-label="Volver al catálogo">&times;</a>
+            <a href="{{ route('actividades') }}" class="volver" aria-label="Volver al catálogo">&times;</a>
         </div>
 
         <div class="modal-cuerpo">
@@ -50,17 +50,17 @@
                     </div>
                     <div class="campo">
                         <label for="telefono">Teléfono</label>
-                        <input id="telefono" name="telefono" placeholder="10 dígitos" value="{{ old('telefono') }}" required>
+                        <input id="telefono" name="telefono" placeholder="10 dígitos" value="{{ old('telefono', auth()->user()->telefono) }}" required>
                         @error('telefono') <span class="errores">{{ $message }}</span> @enderror
                     </div>
                     <div class="campo">
                         <label for="nombre">Nombre completo</label>
-                        <input id="nombre" name="nombre" value="{{ old('nombre') }}" required>
+                        <input id="nombre" name="nombre" value="{{ old('nombre', auth()->user()->name) }}" required>
                         @error('nombre') <span class="errores">{{ $message }}</span> @enderror
                     </div>
                     <div class="campo">
                         <label for="correo">Correo</label>
-                        <input type="email" id="correo" name="correo" value="{{ old('correo') }}" required>
+                        <input type="email" id="correo" name="correo" value="{{ old('correo', auth()->user()->email) }}" required>
                         <span class="ayuda">Aquí recibirás tu folio y la confirmación.</span>
                         @error('correo') <span class="errores">{{ $message }}</span> @enderror
                     </div>
@@ -75,7 +75,7 @@
                 </div>
 
                 <div class="acciones-modal">
-                    <a href="{{ route('home') }}#servicios" class="btn btn-linea">Cancelar</a>
+                    <a href="{{ route('actividades') }}" class="btn btn-linea">Cancelar</a>
                     <button class="btn btn-acc" type="submit">Continuar al pago <span class="flecha">→</span></button>
                 </div>
             </form>

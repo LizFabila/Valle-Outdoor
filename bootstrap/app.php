@@ -11,8 +11,16 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        $middleware->redirectGuestsTo(fn () => route('login'));
-        $middleware->redirectUsersTo(fn () => route('admin.reservas.index'));
+        // Invitado que intenta reservar: lo mandamos a iniciar sesión con un aviso
+        // y, al entrar, Laravel lo regresa a la actividad que quería reservar.
+        $middleware->redirectGuestsTo(function ($request) {
+            session()->flash('aviso_login', 'Para reservar necesitas iniciar sesión o crear una cuenta. Es gratis y toma un minuto.');
+
+            return route('login');
+        });
+        $middleware->redirectUsersTo(fn ($request) => $request->user()?->esAdmin()
+            ? route('admin.reservas.index')
+            : route('actividades'));
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //

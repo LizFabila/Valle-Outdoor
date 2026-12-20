@@ -3,9 +3,8 @@
         <div class="cabeza-seccion">
             <div>
                 <div class="etiqueta-seccion">Opiniones</div>
-                <h2>Lo que cuentan<br>quienes <span class="lima">ya fueron</span></h2>
+                <h2>Opiniones</h2>
             </div>
-            <p>Solo publicamos reseñas de personas con una reserva confirmada, escritas después de su actividad.</p>
         </div>
 
         <div class="resenas-grid">
@@ -21,7 +20,7 @@
                     </div>
                 @endforeach
                 <div class="verificado">
-                    <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="none" stroke="#A8E05F" stroke-width="1.6"/><path d="M6 10.5l2.6 2.6L14 7.6" stroke="#A8E05F" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>
+                    <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="none" stroke="#317E32" stroke-width="1.6"/><path d="M6 10.5l2.6 2.6L14 7.6" stroke="#A8E05F" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>
                     <span>Cada reseña está ligada a un folio con pago confirmado. Se pide por correo al terminar la actividad.</span>
                 </div>
             </aside>

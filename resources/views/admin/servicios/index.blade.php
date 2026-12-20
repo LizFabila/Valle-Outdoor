@@ -24,7 +24,7 @@
                         <td>
                             <div class="con-mini">
                                 <div class="miniatura" style="background-image:url('{{ $servicio->imagen_url }}')"></div>
-                                <div><a href="{{ route('admin.servicios.show', $servicio) }}" style="color:var(--hueso)"><b>{{ $servicio->nombre }}</b></a><small>{{ \Illuminate\Support\Str::limit($servicio->descripcion, 46) }}</small></div>
+                                <div><a href="{{ route('admin.servicios.show', $servicio) }}" style="color:var(--tinta)"><b>{{ $servicio->nombre }}</b></a><small>{{ \Illuminate\Support\Str::limit($servicio->descripcion, 46) }}</small></div>
                             </div>
                         </td>
                         <td>{{ $servicio->duracion }}</td>

@@ -12,7 +12,7 @@ class Reserva extends Model
     use HasFactory;
 
     protected $fillable = [
-        'folio', 'servicio_id', 'fecha', 'horario', 'personas', 'total',
+        'folio', 'servicio_id', 'user_id', 'fecha', 'horario', 'personas', 'total',
         'nombre', 'correo', 'telefono', 'estado',
         'comprobante_ruta', 'comprobante_nombre', 'motivo_rechazo',
         'apartado_hasta', 'validada_en', 'validada_por',
@@ -38,6 +38,11 @@ class Reserva extends Model
     public function servicio(): BelongsTo
     {
         return $this->belongsTo(Servicio::class);
+    }
+
+    public function cliente(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'user_id');
     }
 
     public function validador(): BelongsTo

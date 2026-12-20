@@ -1,7 +1,6 @@
 <section class="heroe" id="inicio">
     <div class="foto" role="img" aria-label="Vista del valle desde un vuelo en parapente"></div>
-    <div class="tinte"></div>
-    {{-- Curvas de nivel: guiño topográfico al estilo de la referencia --}}
+        {{-- Curvas de nivel: guiño topográfico al estilo de la referencia --}}
     <svg class="curvas" viewBox="0 0 600 600" aria-hidden="true">
         <path d="M300 60c130 0 240 90 240 230S440 540 300 540 60 450 60 300 170 60 300 60z" opacity=".25"/>
         <path d="M300 100c110 0 205 80 205 195S410 505 300 505 95 420 95 300 190 100 300 100z" opacity=".35"/>
@@ -14,12 +13,12 @@
         <div>
             <p class="sobre">Creando recuerdos al aire libre</p>
             <h1>La aventura<br><span class="lima">es</span> hoy</h1>
-            <p class="bajada">Rapel, senderismo, parapente, escalada y kayak con guías certificados. Elige tu actividad, aparta tu lugar y paga aquí mismo, sin mensajes de por medio.</p>
+            <p class="bajada">Rapel, senderismo, parapente, escalada y kayak con guías certificados. Explora las actividades sin registrarte; cuando quieras reservar, crea tu cuenta y aparta tu lugar en minutos.</p>
             <div class="acciones">
-                <a href="#servicios" class="btn btn-acc">Reservar actividad <span class="flecha">→</span></a>
+                <a href="{{ route('actividades') }}" class="btn btn-acc">Ver todas las actividades <span class="flecha">→</span></a>
             </div>
         </div>
-        <div class="lateral"><a href="{{ route('consulta.index') }}" class="btn btn-linea">Consultar mi reserva</a></div>
+        <div class="lateral"><a href="{{ route('consulta.index') }}" class="btn btn-linea btn-claro">Consultar mi reserva</a></div>
     </div>
     <span class="scroll">Desliza</span>
 </section>

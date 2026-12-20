@@ -17,7 +17,9 @@
   nav.menu .btn{padding:.45rem .85rem;font-size:.8rem}
   .logo small{display:none}
   .grid-servicios,.pasos,.form-grid,.kpis,.validar-grid,.cifras{grid-template-columns:1fr}
-  .tarjeta:first-child{grid-column:auto}
+  .tarjeta:first-child,.tarjeta.destacada{grid-column:auto}
+  .intro-actividades{padding-top:6.4rem}
+  .aviso-invitado .acciones-aviso{width:100%}
   .tarjeta{min-height:420px}
   .paso{border-right:0;border-bottom:1px solid var(--linea);margin:0}
   footer.sitio .contenedor{grid-template-columns:1fr 1fr}

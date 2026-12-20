@@ -30,7 +30,7 @@
             <div class="img" style="background-image:url('{{ $reserva->servicio->imagen_url }}')"></div>
             <small>{{ session('recien_enviado') ? 'Reservar' : 'Mi reserva' }}</small>
             <h3>{{ $reserva->servicio->nombre }}</h3>
-            <a href="{{ route('home') }}" class="volver" aria-label="Ir al inicio">&times;</a>
+            <a href="{{ route('actividades') }}" class="volver" aria-label="Ir al inicio">&times;</a>
         </div>
 
         <div class="modal-cuerpo">
@@ -41,9 +41,9 @@
             <div class="confirmacion">
                 @if ($estado === EstadoReserva::Rechazada)
                     {{-- Signo de alerta: el pago necesita otra revisión --}}
-                    <svg class="icono-ok" viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="36" fill="none" stroke="#F2F5EF" stroke-width="2"/><path d="M38 22v22" stroke="#F2F5EF" stroke-width="4" stroke-linecap="round"/><circle cx="38" cy="53" r="2.6" fill="#F2F5EF"/></svg>
+                    <svg class="icono-ok" viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="36" fill="none" stroke="#12303A" stroke-width="2"/><path d="M38 22v22" stroke="#F2F5EF" stroke-width="4" stroke-linecap="round"/><circle cx="38" cy="53" r="2.6" fill="#F2F5EF"/></svg>
                 @else
-                    <svg class="icono-ok" viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="36" fill="none" stroke="#A8E05F" stroke-width="2"/><path d="M24 39l10 10 19-21" stroke="#A8E05F" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
+                    <svg class="icono-ok" viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="36" fill="none" stroke="#317E32" stroke-width="2"/><path d="M24 39l10 10 19-21" stroke="#A8E05F" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
                 @endif
                 <h3 style="font-size:1.8rem">
                     @switch($estado)
@@ -53,7 +53,7 @@
                         @default Revisa tu pago
                     @endswitch
                 </h3>
-                <p style="color:var(--salvia);margin-top:.6rem">Tu folio es</p>
+                <p style="color:var(--gris);margin-top:.6rem">Tu folio es</p>
                 <div class="folio">{{ $reserva->folio }}</div>
                 <x-estado-reserva :estado="$estado" />
 
@@ -91,7 +91,7 @@
                         </div>
                     </form>
                 @else
-                    <div class="acciones-modal" style="justify-content:center"><a href="{{ route('home') }}" class="btn btn-acc">Listo</a></div>
+                    <div class="acciones-modal" style="justify-content:center"><a href="{{ route('actividades') }}" class="btn btn-acc">Listo</a></div>
                 @endif
             </div>
         </div>

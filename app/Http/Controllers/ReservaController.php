@@ -16,6 +16,7 @@ use Illuminate\View\View;
 
 /**
  * Flujo público de reserva:
+ * Ver el catálogo es libre; create y store requieren sesión (ver routes/web.php).
  * create (paso 1) -> store -> pago (paso 2) -> comprobante -> show (paso 3 / estado).
  * Las páginas de una reserva usan URLs firmadas para que nadie vea reservas ajenas.
  */
@@ -47,7 +48,10 @@ class ReservaController extends Controller
     public function store(StoreReservaRequest $request, Servicio $servicio): RedirectResponse
     {
         try {
-            $reserva = $this->reservas->crear($servicio, $request->validated());
+            $reserva = $this->reservas->crear($servicio, [
+                ...$request->validated(),
+                'user_id' => $request->user()->id,
+            ]);
         } catch (SinCupoException $e) {
             return back()->withInput()->withErrors(['personas' => $e->getMessage()]);
         }

@@ -3,18 +3,28 @@
    ========================================================= */
 /* ---------- Cabecera ---------- */
 header.sitio{position:fixed;top:0;left:0;right:0;z-index:60;transition:.3s}
-header.sitio.solida{background:rgba(13,26,19,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--linea)}
+header.sitio.solida{background:rgba(255,255,255,.94);box-shadow:0 2px 18px rgba(18,48,58,.06);backdrop-filter:blur(10px);border-bottom:1px solid var(--linea)}
 header.sitio .contenedor{display:flex;align-items:center;justify-content:space-between;height:84px}
-.logo{display:flex;align-items:center;gap:.7rem;color:var(--hueso);line-height:1}
-.logo:hover{color:var(--hueso)}
+.logo{display:flex;align-items:center;gap:.7rem;color:var(--tinta);line-height:1}
+.logo:hover{color:var(--tinta)}
 .logo svg{width:34px;height:34px}
 .logo b{font:800 1.05rem var(--display);letter-spacing:.08em;display:block}
-.logo small{font-size:.72rem;letter-spacing:.32em;color:var(--salvia);display:block;margin-top:2px}
+.logo small{font-size:.72rem;letter-spacing:.32em;color:var(--gris);display:block;margin-top:2px}
 nav.menu{display:flex;gap:1.8rem;align-items:center}
-nav.menu a{color:var(--hueso);font-size:.92rem;font-weight:500;opacity:.85}
+nav.menu a{color:var(--tinta);font-size:.92rem;font-weight:500;opacity:.85}
 nav.menu a:hover,nav.menu a.activo{opacity:1;color:var(--acc)}
 nav.menu .btn{opacity:1;padding:.55rem 1.2rem;font-size:.88rem}
 nav.menu .btn.activo{border-color:var(--acc);color:var(--acc)}
+nav.menu .btn-acc,nav.menu .btn-acc:hover{color:var(--blanco)}
+nav.menu a.principal{font-weight:700;opacity:1;position:relative}
+nav.menu a.principal.activo::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;border-radius:2px;background:var(--acc)}
+.salir-link{background:none;border:0;font:500 .88rem 'DM Sans',sans-serif;color:var(--gris);cursor:pointer;padding:.3rem}
+.salir-link:hover{color:var(--peligro)}
+/* Sobre la foto de portada (antes de bajar) la cabecera va en blanco */
+header.sitio:not(.solida) nav.menu a,header.sitio:not(.solida) .logo .marca b,header.sitio:not(.solida) .salir-link{color:var(--blanco)}
+header.sitio:not(.solida) .logo .marca small{color:var(--brote)}
+header.sitio:not(.solida) nav.menu a.principal.activo::after{background:var(--brote)}
+header.sitio:not(.solida) nav.menu .btn-linea{border-color:rgba(255,255,255,.8)}
 
 /* ---------- Secciones ---------- */
 section.bloque{padding:7rem 0;scroll-margin-top:84px}
@@ -22,17 +32,24 @@ section.bloque{padding:7rem 0;scroll-margin-top:84px}
 .etiqueta-seccion{display:flex;align-items:center;gap:.8rem;color:var(--acc);font-size:.8rem;font-weight:600;letter-spacing:.25em;text-transform:uppercase;margin-bottom:1.1rem}
 .etiqueta-seccion::before{content:"";width:34px;height:1.5px;background:var(--acc)}
 .cabeza-seccion h2,.titulo{font-size:clamp(2.4rem,5vw,4.2rem)}
-.cabeza-seccion p{color:var(--salvia);max-width:400px}
+.cabeza-seccion p{color:var(--gris);max-width:400px}
 
 /* ---------- Pie ---------- */
-footer.sitio{border-top:1px solid var(--linea);padding:3.5rem 0 2rem;font-size:.9rem;color:var(--salvia)}
+footer.sitio{background:var(--suave);border-top:1px solid var(--linea);padding:3.5rem 0 2rem;font-size:.9rem;color:var(--gris)}
 footer.sitio .contenedor{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:2rem}
-footer.sitio h4{color:var(--hueso);font-size:1rem;margin-bottom:.8rem}
+footer.sitio h4{color:var(--tinta);font-size:1rem;margin-bottom:.8rem}
 footer.sitio .legal{grid-column:1/-1;border-top:1px solid var(--linea);padding-top:1.4rem;margin-top:1rem;font-size:.8rem;display:flex;justify-content:space-between}
 
 /* ---------- Páginas internas ---------- */
 .pagina{padding:9rem 0 6rem;min-height:100vh}
-.panel{background:var(--sec);border-radius:var(--radio);padding:2.4rem}
+.panel{background:var(--superficie);border:1px solid var(--linea);border-radius:var(--radio);padding:2.4rem;box-shadow:var(--sombra)}
+
+/* ---------- Cuenta: iniciar sesión / crear cuenta ---------- */
+.pestanas{display:grid;grid-template-columns:1fr 1fr;background:var(--suave);border-radius:999px;padding:4px;margin-bottom:.4rem}
+.pestanas>*{text-align:center;padding:.55rem;border-radius:999px;font-weight:600;font-size:.9rem;color:var(--gris)}
+.pestanas .activa{background:var(--superficie);color:var(--tinta);box-shadow:0 1px 4px rgba(18,48,58,.12)}
+.pestanas a:hover{color:var(--acc)}
+.nota-cuenta{text-align:center;margin-top:1.4rem;font-size:.9rem;color:var(--gris)}
 
 
 .login{max-width:440px;margin:0 auto}
@@ -41,5 +58,5 @@ footer.sitio .legal{grid-column:1/-1;border-top:1px solid var(--linea);padding-t
 /* ---------- Logotipo ---------- */
 .logo img{width:44px;height:auto;display:block}
 .logo .marca{display:flex;flex-direction:column;line-height:1}
-.logo .marca b{font:700 1.15rem 'Cinzel',serif;letter-spacing:.14em;color:var(--hueso)}
+.logo .marca b{font:700 1.15rem 'Cinzel',serif;letter-spacing:.14em;color:var(--tinta)}
 .logo .marca small{font:700 .62rem 'DM Sans',sans-serif;letter-spacing:.42em;color:var(--acc);margin-top:4px}

@@ -24,7 +24,9 @@ class LoginController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect()->intended(route('admin.reservas.index'));
+        $destino = $request->user()->esAdmin() ? route('admin.reservas.index') : route('actividades');
+
+        return redirect()->intended($destino);
     }
 
     public function destroy(Request $request): RedirectResponse
@@ -33,6 +35,6 @@ class LoginController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect()->route('home');
+        return redirect()->route('actividades');
     }
 }

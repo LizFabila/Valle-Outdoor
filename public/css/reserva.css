@@ -2,39 +2,50 @@
    RESERVA Y MI RESERVA: tarjeta de pasos, pago, comprobante y estado
    ========================================================= */
 /* ---------- Modal ---------- */
-.capa{position:fixed;inset:0;background:rgba(5,10,7,.72);backdrop-filter:blur(6px);display:flex;align-items:flex-start;justify-content:center;padding:4vh 1rem;z-index:100;overflow:auto}
-.modal{background:var(--dom);border:1px solid var(--linea);border-radius:26px;width:min(820px,100%);overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5)}
-.modal-cab{position:relative;padding:1.8rem 2rem 1.4rem;background:var(--sec);overflow:hidden}
-.modal-cab .img{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.3}
+.capa{position:fixed;inset:0;background:rgba(18,48,58,.55);backdrop-filter:blur(6px);display:flex;align-items:flex-start;justify-content:center;padding:4vh 1rem;z-index:100;overflow:auto}
+.modal{background:var(--superficie);border:1px solid var(--linea);border-radius:26px;width:min(820px,100%);overflow:hidden;box-shadow:0 30px 80px rgba(18,48,58,.18)}
+.modal-cab{position:relative;padding:1.8rem 2rem 1.4rem;background:var(--suave);overflow:hidden}
+.modal-cab{color:var(--blanco)}
+.modal-cab .img{position:absolute;inset:0;background-size:cover;background-position:center}
+.modal-cab .img::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,48,58,.75),rgba(18,48,58,.2))}
+.modal-cab small{color:var(--brote)!important}
 .modal-cab>*{position:relative}
 .modal-cab small{color:var(--acc);letter-spacing:.2em;text-transform:uppercase;font-size:.75rem;font-weight:600}
 .modal-cab h3{font-size:2rem;margin-top:.3rem}
-.cerrar{position:absolute!important;top:1.2rem;right:1.2rem;width:40px;height:40px;border-radius:50%;background:rgba(13,26,19,.6);border:1px solid var(--linea);color:var(--hueso);font-size:1.3rem;cursor:pointer;z-index:2}
+.cerrar{position:absolute!important;top:1.2rem;right:1.2rem;width:40px;height:40px;border-radius:50%;background:var(--superficie);border:1px solid var(--linea);color:var(--tinta);font-size:1.3rem;cursor:pointer;z-index:2}
 .modal-cuerpo{padding:1.8rem 2rem 2rem}
 .indicador{display:flex;gap:.6rem;margin-bottom:1.8rem}
-.indicador div{flex:1;font-size:.8rem;color:var(--salvia);padding-top:.6rem;border-top:3px solid var(--linea);font-weight:500}
-.indicador div.hecho{border-color:var(--hueso);color:var(--hueso)}
+.indicador div{flex:1;font-size:.8rem;color:var(--gris);padding-top:.6rem;border-top:3px solid var(--linea);font-weight:500}
+.indicador div.hecho{border-color:var(--tinta);color:var(--tinta)}
 .indicador div.actual{border-color:var(--acc);color:var(--acc);font-weight:700}
 
 /* ---------- Mi reserva ---------- */
 .consulta{max-width:720px;margin:0 auto}
 .consulta form{display:flex;gap:.8rem;margin-top:1.6rem}
-.consulta form input{flex:1;min-width:0;background:var(--dom)}
-.consulta .resumen{background:var(--dom)}
+.consulta form input{flex:1;min-width:0;background:var(--fondo)}
+.consulta .resumen{background:var(--fondo)}
 .linea-tiempo{list-style:none;margin-top:1.4rem;display:grid;gap:1rem}
-.linea-tiempo li{display:flex;gap:.9rem;align-items:center;font-size:.92rem;color:var(--salvia)}
+.linea-tiempo li{display:flex;gap:.9rem;align-items:center;font-size:.92rem;color:var(--gris)}
 .linea-tiempo li::before{content:"";width:14px;height:14px;border-radius:50%;border:2px solid var(--linea);flex-shrink:0}
-.linea-tiempo li.ok{color:var(--hueso)}
+.linea-tiempo li.ok{color:var(--tinta)}
 .linea-tiempo li.ok::before{border-color:var(--acc);background:var(--acc)}
 .linea-tiempo li.ahora{color:var(--acc);font-weight:600}
 .linea-tiempo li.ahora::before{border-color:var(--acc)}
 
 /* ---------- Página de reserva (la tarjeta del maquetado sobre la foto del servicio) ---------- */
 .pagina-reserva{position:relative;min-height:100vh;padding:7.5rem 1rem 4rem;display:flex;justify-content:center;align-items:flex-start}
-.pagina-reserva .fondo{position:fixed;inset:0;background-size:cover;background-position:center;filter:blur(6px) grayscale(.4);transform:scale(1.05);z-index:-2}
-.pagina-reserva .fondo::after{content:"";position:absolute;inset:0;background:rgba(5,10,7,.8)}
+.pagina-reserva .fondo{position:fixed;inset:0;background-size:cover;background-position:center;filter:blur(2px) saturate(1.1);transform:scale(1.02);z-index:-2}
+.pagina-reserva .fondo::after{content:"";position:absolute;inset:0;background:rgba(18,48,58,.35)}
 .pagina-reserva .modal{position:relative}
-.modal-cab .volver{position:absolute;top:1.2rem;right:1.2rem;width:40px;height:40px;border-radius:50%;background:rgba(13,26,19,.6);border:1px solid var(--linea);color:var(--hueso);display:grid;place-items:center;font-size:1.3rem;z-index:2}
+.modal-cab .volver{position:absolute;top:1.2rem;right:1.2rem;width:40px;height:40px;border-radius:50%;background:var(--superficie);border:1px solid var(--linea);color:var(--tinta);display:grid;place-items:center;font-size:1.3rem;z-index:2}
 .modal-cab .volver:hover{color:var(--acc);border-color:var(--acc)}
 .opciones-horario{display:flex;flex-wrap:wrap;gap:.5rem}
 .zona-archivo .vista{display:flex;gap:1.2rem;align-items:center}
+
+/* ---------- Mis reservas ---------- */
+.fila-reserva{display:flex;align-items:center;gap:1rem;background:var(--superficie);border:1px solid var(--linea);border-radius:18px;padding:.8rem 1.1rem .8rem .8rem;margin-top:1rem;color:var(--tinta);transition:.2s}
+.fila-reserva:first-of-type{margin-top:2rem}
+.fila-reserva:hover{color:var(--tinta);border-color:var(--acc);box-shadow:var(--sombra)}
+.fila-reserva .img{width:64px;height:64px;border-radius:12px;background-size:cover;background-position:center;flex-shrink:0}
+.fila-reserva .datos{flex:1;min-width:0}
+.fila-reserva small{display:block;color:var(--gris);font-size:.82rem}
