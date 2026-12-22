@@ -5,7 +5,6 @@
 @section('contenido')
 <section class="pagina pagina-cuenta">
     <div class="contenedor login">
-        <div class="etiqueta-seccion">Tu cuenta</div>
         <h2 class="titulo">Crea tu <span class="lima">cuenta</span></h2>
 
         @if (session('aviso_login'))

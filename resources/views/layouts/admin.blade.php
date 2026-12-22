@@ -16,8 +16,19 @@
     @stack('estilos')
     <link rel="stylesheet" href="{{ asset('css/responsive.css') }}">
 </head>
-<body data-portada="0">
-    @include('partials.header')
+<body data-portada="0" class="es-admin">
+    <div class="topbar-admin">
+        <div class="contenedor">
+            <span><b>Panel de administración</b> · {{ auth()->user()->name ?? '' }}</span>
+            <div class="topbar-acciones">
+                <a href="{{ route('actividades') }}" target="_blank" rel="noopener" class="btn btn-linea btn-chico">Ver vista de cliente ↗</a>
+                <form method="POST" action="{{ route('logout') }}" class="inline">
+                    @csrf
+                    <button type="submit" class="btn btn-linea btn-chico">Cerrar sesión</button>
+                </form>
+            </div>
+        </div>
+    </div>
 
     <div class="admin">
         <aside>
@@ -27,10 +38,9 @@
             </a>
             <a href="{{ route('admin.servicios.index') }}" @class(['activo' => request()->routeIs('admin.servicios.*')])>Servicios</a>
             <a href="{{ route('admin.galeria.index') }}" @class(['activo' => request()->routeIs('admin.galeria.*')])>Galería</a>
-            <form method="POST" action="{{ route('logout') }}">
-                @csrf
-                <button class="salir" type="submit">Cerrar sesión</button>
-            </form>
+            <a href="{{ route('admin.resenas.index') }}" @class(['activo' => request()->routeIs('admin.resenas.*')])>
+                Opiniones @if ($resenasEnRevision ?? 0)<span class="contador">{{ $resenasEnRevision }}</span>@endif
+            </a>
         </aside>
         <main>
             @yield('contenido')

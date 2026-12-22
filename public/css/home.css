@@ -2,8 +2,8 @@
    INICIO: héroe, cinta, catálogo, reseñas, pasos, galería, nosotros y cierre
    ========================================================= */
 /* ---------- Héroe ---------- */
-.heroe{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden}
-.heroe .foto{position:absolute;inset:0;background:url(../img/actividades/parapente.jpg) center 60%/cover;filter:saturate(1.1) contrast(1.05)}
+.heroe{position:relative;min-height:calc(78vh - 84px);display:flex;align-items:center;overflow:hidden;padding:4rem 0 3rem;margin-top:84px}
+.heroe .foto{position:absolute;inset:0;background:url(../img/actividades/parapente.jpg) center 80%/cover;filter:saturate(1.1) contrast(1.05)}
 .heroe .foto::after{content:"";position:absolute;inset:0;background:
   linear-gradient(180deg,rgba(18,48,58,.45) 0%,rgba(18,48,58,0) 22%),
   linear-gradient(90deg,rgba(18,48,58,.78) 0%,rgba(18,48,58,.5) 40%,rgba(18,48,58,0) 72%)}
@@ -143,3 +143,8 @@
 .mas-inicio{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-top:2.4rem;padding:1.6rem 1.8rem;border-radius:var(--radio);background:var(--suave);color:var(--gris)}
 .mas-inicio b{color:var(--acc);font-weight:600}
 .mas-inicio:hover b .flecha{transform:translateX(4px)}
+
+.respuesta-publica{background:var(--suave);border-left:3px solid var(--acc);border-radius:0 10px 10px 0;padding:.6rem .9rem;margin-top:.8rem;font-size:.88rem;color:var(--gris)}
+.respuesta-publica b{color:var(--acc)}
+
+body:has(.barra-admin) .heroe{margin-top:130px}

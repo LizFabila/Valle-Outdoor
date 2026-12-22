@@ -11,6 +11,7 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->alias(['cliente' => \App\Http\Middleware\SoloCliente::class]);
         // Invitado que intenta reservar: lo mandamos a iniciar sesión con un aviso
         // y, al entrar, Laravel lo regresa a la actividad que quería reservar.
         $middleware->redirectGuestsTo(function ($request) {

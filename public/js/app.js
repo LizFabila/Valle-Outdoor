@@ -9,7 +9,8 @@
   const cabecera = $('#cabecera');
   if (cabecera) {
     const conPortada = document.body.dataset.portada === '1';
-    const actualizar = () => cabecera.classList.toggle('solida', !conPortada || scrollY > 60);
+    cabecera.classList.add('solida');
+    const actualizar = () => {};
     addEventListener('scroll', actualizar, { passive: true });
     actualizar();
   }
@@ -36,3 +37,12 @@
     destino.classList.add('lleno');
   }));
 })();
+
+// Toda la tarjeta de actividad es clickeable: lleva a la ficha de la actividad.
+document.querySelectorAll('.tarjeta[data-url]').forEach(t => {
+  t.style.cursor = 'pointer';
+  t.addEventListener('click', e => {
+    if (e.target.closest('a,button')) return;
+    window.location.href = t.dataset.url;
+  });
+});

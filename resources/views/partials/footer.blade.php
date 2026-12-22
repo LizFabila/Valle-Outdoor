@@ -9,7 +9,7 @@
         </div>
         <div>
             <h4>Explora</h4>
-            <p><a href="{{ route('actividades') }}">Actividades</a><br><a href="{{ route('home') }}">Inicio</a><br><a href="{{ route('consulta.index') }}">Consultar reserva con folio</a></p>
+            <p><a href="{{ route('actividades') }}">Actividades</a><br><a href="{{ route('home') }}">Inicio</a><br><a href="{{ route('consulta.index') }}">Consultar reserva con folio</a><br><a href="{{ route('resenas.create') }}">Deja tu opinión</a></p>
         </div>
         <div>
             <h4>Contacto</h4>

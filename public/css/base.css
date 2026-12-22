@@ -104,3 +104,9 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc);box
 input[type=file]{padding:.55rem .7rem;cursor:pointer;color:var(--gris)}
 input[type=file]::file-selector-button{margin-right:.9rem;padding:.45rem 1rem;border:1px solid var(--acc);border-radius:999px;background:transparent;color:var(--acc);font:inherit;font-weight:600;cursor:pointer}
 input[type=file]::file-selector-button:hover{background:var(--acc);color:var(--blanco)}
+
+/* ---------- Aviso al administrador cuando entra a páginas públicas ---------- */
+.barra-admin{background:var(--sol);color:var(--tinta);padding:.7rem 1rem;text-align:center;font-size:.88rem;position:relative;z-index:80;display:flex;justify-content:center;gap:1rem;flex-wrap:wrap}
+.barra-admin a{color:var(--tinta);font-weight:700;text-decoration:underline}
+body:has(.barra-admin) header.sitio{top:46px}
+body:has(.barra-admin) .heroe{padding-top:46px}

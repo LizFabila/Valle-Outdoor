@@ -69,3 +69,45 @@ td small{color:var(--gris);display:block;font-size:.8rem}
 .volver-link{display:inline-flex;gap:.4rem;color:var(--gris);font-size:.9rem;margin-bottom:1rem}
 .volver-link:hover{color:var(--acc)}
 .inline{display:inline}
+
+/* ---------- Panel de opiniones (estilo Mil Cumbres) ---------- */
+.filtros-resenas{display:flex;gap:.5rem;margin-bottom:1.2rem;flex-wrap:wrap}
+.filtro-estado{display:inline-flex;align-items:center;gap:.5rem;border:1px solid var(--linea);border-radius:999px;padding:.45rem 1rem;font-size:.85rem;font-weight:500;color:var(--gris);background:var(--superficie)}
+.filtro-estado:hover{color:var(--tinta);border-color:var(--gris)}
+.filtro-estado.activo{background:var(--acc);border-color:var(--acc);color:var(--blanco)}
+.filtro-estado.activo b{color:var(--blanco)}
+.filtro-estado b{color:var(--tinta);font-weight:700}
+.filtros-form{display:flex;gap:.9rem;align-items:flex-end;background:var(--superficie);border:1px solid var(--linea);border-radius:18px;padding:1.1rem 1.3rem;margin-bottom:1.4rem;flex-wrap:wrap}
+.filtros-form .campo{min-width:200px}
+.filtros-form select{min-width:180px;background:var(--superficie)}
+.lista-resenas-admin{display:grid;gap:1rem}
+.resena-admin{background:var(--superficie);border:1px solid var(--linea);border-radius:18px;padding:1.4rem 1.6rem}
+.resena-admin header{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:.4rem}
+.resena-admin h3{font-size:1.15rem;margin:.2rem 0;color:var(--tinta)}
+.resena-admin .meta{font-size:.82rem;color:var(--gris);margin-bottom:.9rem}
+.resena-admin .comentario{color:var(--tinta);margin:.4rem 0 1rem;line-height:1.55}
+.resena-admin .foto-resena{max-width:140px;max-height:140px;object-fit:cover;border-radius:12px;margin-bottom:.6rem}
+.badge-estado{display:inline-block;padding:.28rem .8rem;border-radius:999px;font-size:.75rem;font-weight:700}
+.badge-estado.e-publicada{background:rgba(49,126,50,.12);color:var(--acc);border:1px solid rgba(49,126,50,.3)}
+.badge-estado.e-en_revision{background:rgba(240,160,48,.12);color:#9A5B00;border:1px solid var(--sol)}
+.badge-estado.e-oculta{background:rgba(90,110,104,.1);color:var(--gris);border:1px solid var(--gris)}
+.respuesta{background:var(--suave);border-radius:12px;padding:.9rem 1.1rem;margin:.6rem 0 1rem;font-size:.92rem}
+.respuesta b{color:var(--acc);display:block;margin-bottom:.3rem;font-size:.82rem;text-transform:uppercase;letter-spacing:.1em}
+.respuesta small{display:block;color:var(--gris);font-size:.75rem;margin-top:.4rem}
+.acciones-resena{display:flex;gap:.45rem;flex-wrap:wrap;padding-top:.8rem;border-top:1px solid var(--linea);margin-top:.6rem}
+.acciones-resena .borrar{color:var(--peligro);border-color:rgba(179,38,30,.4)}
+.acciones-resena .borrar:hover{background:var(--peligro);color:var(--blanco);border-color:var(--peligro)}
+.form-responder{margin-top:1rem;display:grid;gap:.6rem}
+.form-responder[hidden]{display:none}
+.form-responder textarea{resize:vertical;min-height:80px}
+
+/* ---------- Barra superior del panel ---------- */
+.es-admin{padding-top:0}
+.topbar-admin{background:var(--tinta);color:var(--blanco);padding:.6rem 0;font-size:.88rem;position:sticky;top:0;z-index:70}
+.topbar-admin .contenedor{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+.topbar-admin b{color:var(--brote)}
+.topbar-admin .btn{color:var(--blanco);border-color:rgba(255,255,255,.4)}
+.topbar-admin .btn:hover{background:rgba(255,255,255,.1);color:var(--blanco)}
+.topbar-acciones{display:flex;gap:.5rem;align-items:center}
+.admin{padding-top:0}
+

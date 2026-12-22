@@ -15,7 +15,7 @@ class ResenaService
     /** Promedio, total y conteo por estrellas para el resumen del inicio. */
     public function resumen(): array
     {
-        $conteo = Resena::where('publicada', true)
+        $conteo = Resena::where('estado', \App\Enums\EstadoResena::Publicada->value)
             ->selectRaw('estrellas, COUNT(*) as total')
             ->groupBy('estrellas')
             ->pluck('total', 'estrellas');

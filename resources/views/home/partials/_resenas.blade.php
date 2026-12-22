@@ -11,7 +11,7 @@
             <aside class="resumen-resenas">
                 <div class="nota">{{ number_format($resumenResenas['promedio'], 1, ',', '') }}</div>
                 <x-estrellas :valor="(int) round($resumenResenas['promedio'])" />
-                <p class="total-r">{{ $resumenResenas['total'] }} reseñas verificadas</p>
+                <p class="total-r">{{ $resumenResenas['total'] }} reseñas</p>
                 @foreach ($resumenResenas['distribucion'] as $estrellas => $cantidad)
                     <div class="barra">
                         <span>{{ $estrellas }}</span>
@@ -19,10 +19,6 @@
                         <span>{{ $cantidad }}</span>
                     </div>
                 @endforeach
-                <div class="verificado">
-                    <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="none" stroke="#317E32" stroke-width="1.6"/><path d="M6 10.5l2.6 2.6L14 7.6" stroke="#A8E05F" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>
-                    <span>Cada reseña está ligada a un folio con pago confirmado. Se pide por correo al terminar la actividad.</span>
-                </div>
             </aside>
 
             <div class="lista-resenas">
@@ -35,9 +31,12 @@
                             @endif
                         </div>
                         <blockquote>{{ $resena->comentario }}</blockquote>
+                        @if ($resena->respuesta)
+                            <div class="respuesta-publica"><b>Respuesta del equipo:</b> {{ $resena->respuesta }}</div>
+                        @endif
                         <div class="autor">
                             <span class="ini">{{ $resena->iniciales() }}</span>
-                            <div><b>{{ $resena->nombre }}</b><span>Reserva verificada · {{ $resena->created_at->diffForHumans() }}</span></div>
+                            <div><b>{{ $resena->nombre }}</b><span>Publicada {{ $resena->created_at->diffForHumans() }}</span></div>
                         </div>
                     </article>
                 @endforeach

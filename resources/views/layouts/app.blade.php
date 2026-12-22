@@ -16,6 +16,14 @@
     <link rel="stylesheet" href="{{ asset('css/responsive.css') }}">
 </head>
 <body data-portada="@yield('portada', '0')">
+    @auth
+        @if (auth()->user()->esAdmin() && ! request()->routeIs('admin.*'))
+            <div class="barra-admin">
+                <span><b>Estás con la cuenta de administrador.</b> Las reservas y "Mis reservas" son solo para clientes.</span>
+                <a href="{{ route('admin.reservas.index') }}">Volver al panel ↗</a>
+            </div>
+        @endif
+    @endauth
     @include('partials.header')
 
     <main>

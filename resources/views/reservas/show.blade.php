@@ -41,7 +41,7 @@
             <div class="confirmacion">
                 @if ($estado === EstadoReserva::Rechazada)
                     {{-- Signo de alerta: el pago necesita otra revisión --}}
-                    <svg class="icono-ok" viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="36" fill="none" stroke="#12303A" stroke-width="2"/><path d="M38 22v22" stroke="#F2F5EF" stroke-width="4" stroke-linecap="round"/><circle cx="38" cy="53" r="2.6" fill="#F2F5EF"/></svg>
+                    <svg class="icono-ok" viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="36" fill="none" stroke="#12303A" stroke-width="2"/><path d="M38 22v22" stroke="#B3261E" stroke-width="5" stroke-linecap="round"/><circle cx="38" cy="53" r="3.2" fill="#B3261E"/></svg>
                 @else
                     <svg class="icono-ok" viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="36" fill="none" stroke="#317E32" stroke-width="2"/><path d="M24 39l10 10 19-21" stroke="#A8E05F" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
                 @endif
