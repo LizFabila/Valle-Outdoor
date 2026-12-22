@@ -23,13 +23,13 @@
 
 @section('contenido')
 <section class="pagina-reserva">
-    <div class="fondo" style="background-image:url('{{ $reserva->servicio->imagen_url }}')"></div>
+    <div class="fondo" style="background-image:url('{{ $reserva->actividad->imagen_url }}')"></div>
 
     <div class="modal">
         <div class="modal-cab">
-            <div class="img" style="background-image:url('{{ $reserva->servicio->imagen_url }}')"></div>
+            <div class="img" style="background-image:url('{{ $reserva->actividad->imagen_url }}')"></div>
             <small>{{ session('recien_enviado') ? 'Reservar' : 'Mi reserva' }}</small>
-            <h3>{{ $reserva->servicio->nombre }}</h3>
+            <h3>{{ $reserva->actividad->nombre }}</h3>
             <a href="{{ route('actividades') }}" class="volver" aria-label="Ir al inicio">&times;</a>
         </div>
 
@@ -69,7 +69,7 @@
             <div style="max-width:460px;margin:0 auto">
                 @switch($estado)
                     @case(EstadoReserva::PendienteValidacion)
-                        <p class="aviso">Validaremos tu pago en un máximo de 12 horas hábiles. Te avisaremos a <b>{{ $reserva->correo }}</b>.</p>
+                        <p class="aviso">Validaremos tu pago en un máximo de 12 horas hábiles. Te avisaremos a <b>{{ $reserva->cliente->email }}</b>.</p>
                         @break
                     @case(EstadoReserva::Confirmada)
                         <p class="aviso">Preséntate 15 minutos antes con identificación. ¡Nos vemos en el valle!</p>

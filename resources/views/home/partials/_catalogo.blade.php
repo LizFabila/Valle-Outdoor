@@ -11,7 +11,7 @@
         </div>
 
         <div class="grid-servicios grid-destacadas">
-            @forelse ($servicios->take(3) as $servicio)
+            @forelse ($actividades->take(3) as $actividad)
                 @include('actividades._tarjeta')
             @empty
                 <p class="vacio">Pronto publicaremos nuevas actividades.</p>

@@ -1,0 +1,176 @@
+/* =========================================================
+   PANEL · RESUMEN GENERAL (gráficas y calendario)
+   Usa la misma paleta de base.css. Las gráficas son solo CSS:
+   no dependen de librerías externas.
+   ========================================================= */
+
+/* Color por categoría de actividad (barras, calendario y leyendas) */
+.c-rapel{--c:var(--acc);--c-claro:#5FAE60;--c-osc:#1F5A20}
+.c-senderismo{--c:var(--brote);--c-claro:#6FE09C;--c-osc:#1A8A4A}
+.c-parapente{--c:var(--sol);--c-claro:#F7C46F;--c-osc:#B8741A}
+.c-escalada{--c:var(--tinta);--c-claro:#3E6472;--c-osc:#081B21}
+.c-kayak{--c:#2E8C9E;--c-claro:#6CC0CF;--c-osc:#1B5F6C}
+
+/* ---------- Cabecera y KPIs ---------- */
+.chips-panel{display:flex;gap:.6rem;flex-wrap:wrap}
+.chip-panel{white-space:nowrap;display:flex;align-items:center;gap:.6rem;background:var(--superficie);border:1px solid var(--linea);border-radius:999px;padding:.5rem .6rem .5rem 1rem;font-size:.86rem;color:var(--tinta);font-weight:500}
+.chip-panel b{background:var(--suave);border-radius:999px;padding:.1rem .6rem;font-size:.8rem}
+.chip-panel.alerta b{background:var(--sol);color:var(--blanco)}
+.chip-panel:hover{border-color:var(--acc)}
+.kpis-panel .kpi small{display:block;font-size:.76rem;color:var(--gris);margin-top:.2rem}
+.kpis-panel .kpi.destacado small{color:var(--blanco);opacity:.85}
+.tendencia.sube::first-letter{color:#B9F5CF}
+.tendencia.baja::first-letter{color:#FFD2CC}
+
+/* ---------- Tarjetas ---------- */
+.panel-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:1.2rem;margin-bottom:1.2rem}
+.tarjeta-panel{background:var(--superficie);border:1px solid var(--linea);border-radius:20px;padding:1.5rem 1.6rem;box-shadow:var(--sombra);min-width:0}
+.tarjeta-panel.ancho{grid-column:1/-1}
+.tarjeta-panel>header{margin-bottom:1.2rem}
+.tarjeta-panel h3{font-size:1.25rem}
+.tarjeta-panel>header small{color:var(--gris);font-size:.8rem}
+
+/* ---------- Cilindros 3D: actividades más solicitadas ---------- */
+.cilindros{display:flex;align-items:flex-end;justify-content:space-around;gap:.8rem;height:290px;padding:0 .4rem;
+  background:repeating-linear-gradient(to top,transparent 0 57px,var(--linea) 57px 58px)}
+.cilindro-col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0;text-align:center}
+.cilindro-col .pct{font:800 1.15rem var(--display);color:var(--tinta);margin-bottom:.55rem}
+.cilindro{--ancho:min(58px,80%);position:relative;width:var(--ancho);height:calc(var(--alto) * .62);min-height:16px;
+  background:linear-gradient(90deg,var(--c-osc) 0%,var(--c) 28%,var(--c-claro) 48%,var(--c) 68%,var(--c-osc) 100%);
+  border-radius:0 0 50% 50% / 0 0 14px 14px;transform-origin:bottom;animation:crecer .9s cubic-bezier(.2,.8,.2,1) both}
+.cilindro::before{content:"";position:absolute;left:0;right:0;top:-12px;height:24px;border-radius:50%;
+  background:radial-gradient(ellipse at 45% 40%,var(--c-claro),var(--c) 70%);box-shadow:inset 0 -2px 4px rgba(0,0,0,.15)}
+.cilindro::after{content:"";position:absolute;left:-12%;right:-12%;bottom:-10px;height:20px;border-radius:50%;background:rgba(18,48,58,.14);filter:blur(4px);z-index:-1}
+.cilindro-col b{margin-top:1rem;font-size:.9rem;color:var(--tinta);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.cilindro-col small{font-size:.74rem;color:var(--gris)}
+@keyframes crecer{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+
+/* ---------- Dona 3D: reservas por estado ---------- */
+.dona-caja{display:grid;grid-template-columns:200px 1fr;gap:1.4rem;align-items:center}
+.dona-3d{position:relative;width:200px;height:200px;transform:perspective(600px) rotateX(52deg);margin:-1.2rem 0 -.4rem}
+.dona-3d .capa{position:absolute;inset:0;border-radius:50%;
+  -webkit-mask:radial-gradient(circle,transparent 38%,#000 39%);mask:radial-gradient(circle,transparent 38%,#000 39%)}
+.dona-3d .capa.sombra{transform:translateZ(calc(var(--i) * -2px)) translateY(calc(var(--i) * 2px));filter:brightness(.72)}
+.leyenda{list-style:none;display:grid;gap:.55rem;font-size:.86rem}
+.leyenda li{display:grid;grid-template-columns:12px 1fr auto 40px;gap:.6rem;align-items:center}
+.leyenda i{width:12px;height:12px;border-radius:4px}
+.leyenda b{font-family:var(--display)}
+.leyenda small{color:var(--gris);text-align:right}
+
+/* ---------- Prismas 3D: ingresos por mes ---------- */
+.prismas{display:flex;align-items:flex-end;gap:1.2rem;height:260px;padding:0 1rem 0 .4rem;
+  background:repeating-linear-gradient(to top,transparent 0 51px,var(--linea) 51px 52px)}
+.prisma-col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0}
+.prisma-col .monto{font:700 .82rem var(--display);color:var(--gris);margin-bottom:.9rem;white-space:nowrap}
+.prisma-col.actual .monto{color:var(--acc)}
+.prisma{--prof:14px;position:relative;width:min(64px,70%);height:calc(var(--alto) * .66);min-height:6px;
+  background:linear-gradient(180deg,#5FAE60,var(--acc));transform-origin:bottom;animation:crecer .9s cubic-bezier(.2,.8,.2,1) both}
+.prisma::before{content:"";position:absolute;left:0;right:calc(var(--prof) * -1);top:calc(var(--prof) * -1);height:var(--prof);
+  background:#8CCB8D;clip-path:polygon(var(--prof) 0,100% 0,calc(100% - var(--prof)) 100%,0 100%)}
+.prisma i{position:absolute;top:calc(var(--prof) * -1);right:calc(var(--prof) * -1);width:var(--prof);bottom:0;background:var(--acc-2);
+  clip-path:polygon(0 var(--prof),100% 0,100% calc(100% - var(--prof)),0 100%)}
+.prisma-col.actual .prisma{background:linear-gradient(180deg,#F7C46F,var(--sol))}
+.prisma-col.actual .prisma::before{background:#FADCA4}
+.prisma-col.actual .prisma i{background:#B8741A}
+.prisma-col b{margin-top:.9rem;font-size:.9rem}
+.prisma-col small{font-size:.74rem;color:var(--gris)}
+
+/* ---------- Calendario (apartado propio) ---------- */
+.kpis-cal{grid-template-columns:repeat(3,1fr)}
+.cal-nav{display:flex;align-items:center;gap:.6rem}
+.cal-nav b{font:700 1.15rem var(--display);min-width:160px;text-align:center}
+.cal-leyenda{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;font-size:.8rem;color:var(--gris);margin-bottom:1.1rem}
+.cal-leyenda span{display:flex;align-items:center;gap:.45rem}
+.cal-leyenda i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.cal-y-detalle{display:grid;grid-template-columns:1fr 300px;gap:1.4rem;align-items:start}
+.calendario{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.cal-dia-nombre{font-size:.72rem;text-transform:uppercase;letter-spacing:.14em;color:var(--gris);text-align:center;padding:.3rem 0;font-weight:600}
+.cal-dia{position:relative;aspect-ratio:1/.82;border:1px solid var(--linea);border-radius:14px;background:var(--superficie);padding:.55rem .6rem;
+  text-align:left;font:inherit;color:var(--tinta);cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;transition:.18s;min-width:0}
+.cal-dia:hover{border-color:var(--acc);transform:translateY(-2px);box-shadow:0 6px 16px rgba(18,48,58,.08)}
+.cal-dia.con-salidas{background:linear-gradient(180deg,var(--superficie),#F1F8F2)}
+.cal-dia.fuera{opacity:.3}
+.cal-dia.pasado:not(.fuera){opacity:.6}
+.cal-dia.hoy{border:2px solid var(--acc)}
+.cal-dia.hoy .num{background:var(--acc);color:var(--blanco)}
+.cal-dia.elegido{border-color:var(--acc);box-shadow:0 0 0 3px rgba(49,126,50,.2)}
+.cal-dia .num{font:700 .95rem var(--display);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;margin:-.15rem 0 0 -.15rem}
+.cal-dia .puntos{display:flex;gap:4px;flex-wrap:wrap}
+.cal-dia .puntos i{width:9px;height:9px;border-radius:50%;background:var(--c)}
+.cal-dia .resumen-dia{font-size:.74rem;font-weight:600;line-height:1.2;color:var(--tinta)}
+.cal-dia .resumen-dia small{font-weight:500;color:var(--gris)}
+.cal-detalle{background:var(--fondo);border:1px solid var(--linea);border-radius:16px;padding:1.2rem;position:sticky;top:100px}
+.cal-detalle .etq{font-size:.7rem;text-transform:uppercase;letter-spacing:.16em;color:var(--gris)}
+.cal-detalle h4{font-size:1.1rem;margin:.2rem 0 1rem}
+.salida-det{background:var(--superficie);border:1px solid var(--linea);border-left:4px solid var(--c);border-radius:12px;padding:.8rem .9rem;margin-bottom:.6rem;animation:aparecer .25s ease both}
+.salida-det b{display:block;font-size:.95rem}
+.salida-det .barra{height:8px;border-radius:99px;background:var(--suave);margin:.5rem 0 .4rem;overflow:hidden;display:flex}
+.salida-det .barra i{display:block;height:100%;background:var(--c)}
+.salida-det .barra i.p{background:repeating-linear-gradient(45deg,var(--sol) 0 4px,#F7C46F 4px 8px)}
+.salida-det small{display:block;font-size:.78rem;color:var(--gris)}
+.salida-det small.folios{font-size:.72rem;margin-top:.25rem;opacity:.8}
+@keyframes aparecer{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+/* ---------- Animaciones al pasar el cursor ---------- */
+.kpi{transition:transform .2s,box-shadow .2s}
+.kpis-panel .kpi:hover,.kpis-cal .kpi:hover{transform:translateY(-3px);box-shadow:var(--sombra)}
+.tip{position:absolute;bottom:calc(100% + 6px);left:50%;transform:translate(-50%,6px);background:var(--tinta);color:var(--blanco);font-size:.74rem;
+  line-height:1.35;padding:.45rem .65rem;border-radius:10px;white-space:nowrap;opacity:0;pointer-events:none;transition:.2s;z-index:3;text-align:center}
+.tip::after{content:"";position:absolute;top:100%;left:50%;margin-left:-5px;border:5px solid transparent;border-top-color:var(--tinta)}
+.cilindro-col,.prisma-col{position:relative;cursor:default;outline:none}
+.cilindro-col .tip{bottom:calc(var(--alto) * .62 + 6.4rem)}
+.prisma-col .tip{bottom:calc(var(--alto) * .66 + 6.6rem)}
+.cilindro-col:hover .tip,.cilindro-col:focus .tip,.prisma-col:hover .tip,.prisma-col:focus .tip{opacity:1;transform:translate(-50%,0)}
+.cilindro,.prisma{transition:filter .25s,transform .25s}
+.cilindro-col:hover .cilindro,.cilindro-col:focus .cilindro{filter:brightness(1.12) saturate(1.1);transform:translateY(-6px)}
+.cilindro-col:hover .pct{transform:translateY(-6px);color:var(--acc)}
+.cilindro-col .pct,.prisma-col .monto{transition:.25s}
+.cilindros:hover .cilindro-col:not(:hover) .cilindro{filter:saturate(.5) opacity(.6)}
+.prisma-col:hover .prisma,.prisma-col:focus .prisma{filter:brightness(1.12);transform:translateY(-6px)}
+.prisma-col:hover .monto{transform:translateY(-6px);color:var(--tinta)}
+.prismas:hover .prisma-col:not(:hover) .prisma{filter:saturate(.5) opacity(.6)}
+.dona-wrap{display:flex;flex-direction:column;align-items:center}
+.dona-3d{transition:transform .35s}
+.dona-3d:hover{transform:perspective(600px) rotateX(44deg) scale(1.04)}
+.dona-info{font-size:.8rem;color:var(--gris);text-align:center;min-height:1.2em;margin-top:.2rem}
+.dona-info b{font-family:var(--display);color:var(--tinta);font-size:1rem}
+.leyenda li{border-radius:8px;padding:.15rem .3rem;transition:background .2s,opacity .2s}
+.leyenda li.activa{background:var(--suave)}
+.leyenda:has(li.activa) li:not(.activa){opacity:.45}
+
+/* ---------- Próximas salidas y accesos ---------- */
+.panel-grid-bajo{grid-template-columns:1.25fr 1fr}
+.proximas{list-style:none;display:grid;gap:.2rem}
+.proximas li{display:grid;grid-template-columns:52px 1fr auto;gap:.9rem;align-items:center;padding:.6rem 0;border-top:1px solid var(--linea)}
+.proximas li:first-child{border-top:0}
+.fecha-mini{background:var(--suave);border-radius:12px;text-align:center;padding:.35rem 0;line-height:1.05}
+.fecha-mini b{display:block;font:800 1.2rem var(--display);color:var(--acc)}
+.fecha-mini small{font-size:.68rem;text-transform:uppercase;color:var(--gris);letter-spacing:.1em}
+.proximas .info b{display:block;font-size:.92rem}
+.proximas .info small{color:var(--gris);font-size:.8rem}
+.folio-link{font:700 .82rem var(--display);color:var(--acc)}
+.accesos{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.accesos a{border:1px solid var(--linea);border-radius:16px;padding:1rem;display:grid;gap:.15rem;color:var(--tinta);transition:.15s;background:var(--fondo)}
+.accesos a:hover{border-color:var(--acc);transform:translateY(-2px);box-shadow:var(--sombra)}
+.accesos span{font-size:1.3rem}
+.accesos b{font-size:.95rem}
+.accesos small{font-size:.78rem;color:var(--gris)}
+
+/* ---------- Responsivo ---------- */
+@media (max-width:1200px){
+  .cal-y-detalle{grid-template-columns:1fr}
+  .cal-detalle{position:static}
+}
+@media (max-width:1000px){
+  .panel-grid,.panel-grid-bajo{grid-template-columns:1fr}
+  .kpis-panel{grid-template-columns:1fr 1fr}
+}
+@media (max-width:720px){
+  .kpis-panel{grid-template-columns:1fr}
+  .dona-caja{grid-template-columns:1fr;justify-items:center}
+  .kpis-cal{grid-template-columns:1fr}
+  .cal-dia{aspect-ratio:auto;min-height:58px;padding:.35rem}
+  .cal-dia .resumen-dia{display:none}
+  .calendario{gap:4px}
+  .accesos{grid-template-columns:1fr}
+}

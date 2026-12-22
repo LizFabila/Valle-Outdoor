@@ -12,7 +12,7 @@ class MisReservasController extends Controller
     public function __invoke(Request $request): View
     {
         $reservas = $request->user()->reservas()
-            ->with('servicio')
+            ->conDetalle()
             ->latest()
             ->get()
             ->each(fn ($r) => $r->url_detalle = URL::signedRoute('reservas.show', $r));

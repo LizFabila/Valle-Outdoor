@@ -14,10 +14,11 @@
         @error('descripcion') <span class="errores">{{ $message }}</span> @enderror
     </div>
     <div class="campo">
-        <label for="categoria">Actividad</label>
-        <select id="categoria" name="categoria">
+        <label for="categoria_id">Actividad</label>
+        <select id="categoria_id" name="categoria_id">
+            <option value="">{{ \App\Models\FotoGaleria::SIN_CATEGORIA }}</option>
             @foreach ($categorias as $categoria)
-                <option @selected(old('categoria', $foto->categoria) === $categoria)>{{ $categoria }}</option>
+                <option value="{{ $categoria->id }}" @selected(old('categoria_id', $foto->categoria_id) == $categoria->id)>{{ $categoria->nombre }}</option>
             @endforeach
         </select>
     </div>

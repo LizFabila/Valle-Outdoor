@@ -19,7 +19,7 @@
 <body data-portada="0" class="es-admin">
     <div class="topbar-admin">
         <div class="contenedor">
-            <span><b>Panel de administración</b> · {{ auth()->user()->name ?? '' }}</span>
+            <span><b>Panel de administración</b> · {{ auth()->user()->nombre ?? '' }}</span>
             <div class="topbar-acciones">
                 <a href="{{ route('actividades') }}" target="_blank" rel="noopener" class="btn btn-linea btn-chico">Ver vista de cliente ↗</a>
                 <form method="POST" action="{{ route('logout') }}" class="inline">
@@ -33,10 +33,13 @@
     <div class="admin">
         <aside>
             <small>Panel</small>
+            <a href="{{ route('admin.panel') }}" @class(['activo' => request()->routeIs('admin.panel')])>Resumen</a>
             <a href="{{ route('admin.reservas.index') }}" @class(['activo' => request()->routeIs('admin.reservas.*')])>
                 Pagos y reservas <span class="contador">{{ $pagosPorValidar }}</span>
             </a>
+            <a href="{{ route('admin.calendario') }}" @class(['activo' => request()->routeIs('admin.calendario')])>Calendario</a>
             <a href="{{ route('admin.servicios.index') }}" @class(['activo' => request()->routeIs('admin.servicios.*')])>Servicios</a>
+            <a href="{{ route('admin.zonas.index') }}" @class(['activo' => request()->routeIs('admin.zonas.*')])>Zonas</a>
             <a href="{{ route('admin.galeria.index') }}" @class(['activo' => request()->routeIs('admin.galeria.*')])>Galería</a>
             <a href="{{ route('admin.resenas.index') }}" @class(['activo' => request()->routeIs('admin.resenas.*')])>
                 Opiniones @if ($resenasEnRevision ?? 0)<span class="contador">{{ $resenasEnRevision }}</span>@endif

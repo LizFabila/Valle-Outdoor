@@ -10,8 +10,8 @@
             <h2 class="titulo">Guías profesionales, <span class="lima">trato</span> personal</h2>
             <p>Nuestro equipo está certificado y recibe capacitación continua. Salimos en grupos pequeños para cuidar tu seguridad y el entorno del valle: senderos, ríos y paredes que queremos seguir disfrutando muchos años.</p>
             <div class="cifras">
-                <div><b>{{ $servicios->count() }}</b><span>actividades guiadas</span></div>
-                <div><b>{{ $servicios->max('cupo') ?? 0 }}</b><span>personas máximo por grupo</span></div>
+                <div><b>{{ $actividades->count() }}</b><span>actividades guiadas</span></div>
+                <div><b>{{ $actividades->max('cupo_maximo') ?? 0 }}</b><span>personas máximo por grupo</span></div>
                 <div><b>100%</b><span>guías certificados</span></div>
             </div>
             <div class="mascota">

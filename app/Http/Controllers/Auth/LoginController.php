@@ -24,7 +24,7 @@ class LoginController extends Controller
 
         $request->session()->regenerate();
 
-        $destino = $request->user()->esAdmin() ? route('admin.reservas.index') : route('actividades');
+        $destino = $request->user()->esAdmin() ? route('admin.panel') : route('actividades');
 
         return redirect()->intended($destino);
     }

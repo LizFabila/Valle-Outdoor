@@ -15,9 +15,9 @@
 
         <div class="galeria" id="galeria-grid">
             @forelse ($fotos as $foto)
-                <figure class="foto-g" data-categoria="{{ $foto->categoria }}" data-descripcion="{{ $foto->descripcion }}">
+                <figure class="foto-g" data-categoria="{{ $foto->categoria_nombre }}" data-descripcion="{{ $foto->descripcion }}">
                     <img src="{{ $foto->url }}" alt="{{ $foto->descripcion }}" loading="lazy">
-                    <figcaption><small>{{ $foto->categoria }}</small>{{ $foto->descripcion }}</figcaption>
+                    <figcaption><small>{{ $foto->categoria_nombre }}</small>{{ $foto->descripcion }}</figcaption>
                 </figure>
             @empty
                 <p class="vacio">Aún no hay fotos.</p>

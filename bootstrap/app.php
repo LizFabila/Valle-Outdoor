@@ -20,7 +20,7 @@ return Application::configure(basePath: dirname(__DIR__))
             return route('login');
         });
         $middleware->redirectUsersTo(fn ($request) => $request->user()?->esAdmin()
-            ? route('admin.reservas.index')
+            ? route('admin.panel')
             : route('actividades'));
     })
     ->withExceptions(function (Exceptions $exceptions): void {

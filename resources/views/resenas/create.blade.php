@@ -29,23 +29,23 @@
                         @error('email') <span class="errores">{{ $message }}</span> @enderror
                     </div>
                     <div class="campo">
-                        <label for="servicio_id">Actividad</label>
-                        <select id="servicio_id" name="servicio_id" required>
+                        <label for="actividad_id">Actividad</label>
+                        <select id="actividad_id" name="actividad_id" required>
                             <option value="">Elige una actividad</option>
-                            @foreach ($servicios as $s)
-                                <option value="{{ $s->id }}" @selected(old('servicio_id') == $s->id)>{{ $s->nombre }}</option>
+                            @foreach ($actividades as $s)
+                                <option value="{{ $s->id }}" @selected(old('actividad_id') == $s->id)>{{ $s->nombre }}</option>
                             @endforeach
                         </select>
-                        @error('servicio_id') <span class="errores">{{ $message }}</span> @enderror
+                        @error('actividad_id') <span class="errores">{{ $message }}</span> @enderror
                     </div>
                     <div class="campo">
-                        <label for="estrellas">Calificación</label>
-                        <select id="estrellas" name="estrellas" required>
+                        <label for="calificacion">Calificación</label>
+                        <select id="calificacion" name="calificacion" required>
                             @for ($n = 5; $n >= 1; $n--)
-                                <option value="{{ $n }}" @selected(old('estrellas') == $n)>{{ str_repeat('★', $n) }} ({{ $n }})</option>
+                                <option value="{{ $n }}" @selected(old('calificacion') == $n)>{{ str_repeat('★', $n) }} ({{ $n }})</option>
                             @endfor
                         </select>
-                        @error('estrellas') <span class="errores">{{ $message }}</span> @enderror
+                        @error('calificacion') <span class="errores">{{ $message }}</span> @enderror
                     </div>
                 </div>
                 <div class="campo" style="margin-top:1rem">

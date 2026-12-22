@@ -23,7 +23,7 @@
                         <span class="estado e-rechazada">Oculta</span>
                     @endif
                 </div>
-                <div class="info"><b>{{ $foto->descripcion }}</b><small>{{ $foto->categoria }} · posición {{ $loop->iteration }}</small></div>
+                <div class="info"><b>{{ $foto->descripcion }}</b><small>{{ $foto->categoria_nombre }} · posición {{ $loop->iteration }}</small></div>
                 <div class="acciones-tabla">
                     <form method="POST" action="{{ route('admin.galeria.mover', $foto) }}" class="inline">
                         @csrf

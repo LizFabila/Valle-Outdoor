@@ -53,7 +53,10 @@ footer.sitio .legal{grid-column:1/-1;border-top:1px solid var(--linea);padding-t
 
 
 .login{max-width:440px;margin:0 auto}
-.login form{display:grid;gap:1rem;margin-top:1.6rem}
+.login form{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem;margin-top:1.6rem}
+/* Crear cuenta tiene más campos: un poco más ancho para que quepan dos por fila. */
+.login.login-registro{max-width:540px}
+.login .form-grid{gap:1rem}
 
 /* ---------- Logotipo ---------- */
 .logo img{width:44px;height:auto;display:block}

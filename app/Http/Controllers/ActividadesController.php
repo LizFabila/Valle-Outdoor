@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Servicio;
+use App\Models\Actividad;
 use Illuminate\View\View;
 
 /**
@@ -14,7 +14,7 @@ class ActividadesController extends Controller
     public function __invoke(): View
     {
         return view('actividades.index', [
-            'servicios' => Servicio::activos()->get(),
+            'actividades' => Actividad::activas()->with('categoria')->get(),
         ]);
     }
 }

@@ -2,7 +2,6 @@
 
 namespace App\Http\Requests\Admin;
 
-use App\Services\ReservaService;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -17,7 +16,12 @@ class ValidarPagoRequest extends FormRequest
     {
         return [
             'accion' => ['required', Rule::in(['confirmar', 'rechazar'])],
-            'motivo' => ['exclude_unless:accion,rechazar', 'required', Rule::in(ReservaService::MOTIVOS_RECHAZO)],
+            'motivo_rechazo_id' => ['exclude_unless:accion,rechazar', 'required', 'integer', 'exists:motivos_rechazo,id'],
         ];
+    }
+
+    public function attributes(): array
+    {
+        return ['motivo_rechazo_id' => 'motivo'];
     }
 }

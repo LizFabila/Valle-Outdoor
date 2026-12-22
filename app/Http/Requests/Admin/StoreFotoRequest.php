@@ -4,7 +4,6 @@ namespace App\Http\Requests\Admin;
 
 use App\Models\FotoGaleria;
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Validation\Rule;
 
 class StoreFotoRequest extends FormRequest
 {
@@ -23,14 +22,15 @@ class StoreFotoRequest extends FormRequest
         return [
             'foto' => ['required', 'image', 'max:4096'],
             'descripcion' => ['required', 'string', 'max:70'],
-            'categoria' => ['required', Rule::in(FotoGaleria::CATEGORIAS)],
+            // Vacío = "El equipo" (fotos que no son de una actividad).
+            'categoria_id' => ['nullable', 'integer', 'exists:categorias,id'],
             'visible' => ['boolean'],
         ];
     }
 
     public function attributes(): array
     {
-        return ['descripcion' => 'descripción', 'categoria' => 'actividad'];
+        return ['descripcion' => 'descripción', 'categoria_id' => 'actividad'];
     }
 
     public function datosFoto(): array

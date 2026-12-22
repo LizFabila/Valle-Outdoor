@@ -4,7 +4,7 @@
 
 @section('contenido')
 <section class="pagina pagina-cuenta">
-    <div class="contenedor login">
+    <div class="contenedor login login-registro">
         <h2 class="titulo">Crea tu <span class="lima">cuenta</span></h2>
 
         @if (session('aviso_login'))
@@ -19,9 +19,21 @@
             <form method="POST" action="{{ route('registro.store') }}">
                 @csrf
                 <div class="campo">
-                    <label for="name">Nombre completo</label>
-                    <input id="name" name="name" value="{{ old('name') }}" autocomplete="name" required autofocus>
-                    @error('name') <span class="errores">{{ $message }}</span> @enderror
+                    <label for="nombre">Nombre(s)</label>
+                    <input id="nombre" name="nombre" value="{{ old('nombre') }}" autocomplete="given-name" maxlength="60" required autofocus>
+                    @error('nombre') <span class="errores">{{ $message }}</span> @enderror
+                </div>
+                <div class="form-grid">
+                    <div class="campo">
+                        <label for="apellido_paterno">Apellido paterno</label>
+                        <input id="apellido_paterno" name="apellido_paterno" value="{{ old('apellido_paterno') }}" autocomplete="family-name" maxlength="60" required>
+                        @error('apellido_paterno') <span class="errores">{{ $message }}</span> @enderror
+                    </div>
+                    <div class="campo">
+                        <label for="apellido_materno">Apellido materno <small>(opcional)</small></label>
+                        <input id="apellido_materno" name="apellido_materno" value="{{ old('apellido_materno') }}" maxlength="60">
+                        @error('apellido_materno') <span class="errores">{{ $message }}</span> @enderror
+                    </div>
                 </div>
                 <div class="campo">
                     <label for="email">Correo</label>
@@ -31,7 +43,7 @@
                 </div>
                 <div class="campo">
                     <label for="telefono">Teléfono</label>
-                    <input id="telefono" name="telefono" value="{{ old('telefono') }}" placeholder="10 dígitos" autocomplete="tel" required>
+                    <input id="telefono" name="telefono" type="tel" inputmode="numeric" value="{{ old('telefono') }}" placeholder="10 dígitos" autocomplete="tel" required>
                     @error('telefono') <span class="errores">{{ $message }}</span> @enderror
                 </div>
                 <div class="form-grid">

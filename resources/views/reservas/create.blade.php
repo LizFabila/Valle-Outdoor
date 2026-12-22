@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('titulo', 'Reservar '.$servicio->nombre)
+@section('titulo', 'Reservar '.$actividad->nombre)
 
 @push('estilos')
     <link rel="stylesheet" href="{{ asset('css/reserva.css') }}">
@@ -8,68 +8,67 @@
 
 @section('contenido')
 <section class="pagina-reserva">
-    <div class="fondo" style="background-image:url('{{ $servicio->imagen_url }}')"></div>
+    <div class="fondo" style="background-image:url('{{ $actividad->imagen_url }}')"></div>
 
     <div class="modal">
         <div class="modal-cab">
-            <div class="img" style="background-image:url('{{ $servicio->imagen_url }}')"></div>
+            <div class="img" style="background-image:url('{{ $actividad->imagen_url }}')"></div>
             <small>Reservar</small>
-            <h3>{{ $servicio->nombre }}</h3>
+            <h3>{{ $actividad->nombre }}</h3>
             <a href="{{ route('actividades') }}" class="volver" aria-label="Volver al catálogo">&times;</a>
         </div>
 
         <div class="modal-cuerpo">
             @include('reservas.partials._pasos', ['paso' => 1])
 
-            <form method="POST" action="{{ route('reservas.store', $servicio) }}" id="form-reserva"
-                  data-precio="{{ $servicio->precio }}"
-                  data-disponibilidad="{{ route('reservas.disponibilidad', $servicio) }}">
+            <form method="POST" action="{{ route('reservas.store', $actividad) }}" id="form-reserva"
+                  data-precio="{{ $actividad->precio }}"
+                  data-disponibilidad="{{ route('reservas.disponibilidad', $actividad) }}">
                 @csrf
                 <div class="form-grid">
                     <div class="campo">
                         <label for="fecha">Fecha</label>
-                        <input type="date" id="fecha" name="fecha" min="{{ $fechaMinima }}" value="{{ old('fecha', $fechaMinima) }}" required>
+                        <input type="date" id="fecha" name="fecha" min="{{ $fechaMinima }}" value="{{ old('fecha', $fechaSugerida) }}" required>
                         @error('fecha') <span class="errores">{{ $message }}</span> @enderror
                     </div>
                     <div class="campo">
                         <label for="horario">Horario</label>
-                        <select id="horario" name="horario" required>
-                            @foreach ($disponibilidad as $h)
-                                <option value="{{ $h['horario'] }}" data-disponibles="{{ $h['disponibles'] }}"
-                                        @disabled($h['disponibles'] <= 0) @selected(old('horario') === $h['horario'])>
+                        <select id="horario" name="horario_id" required>
+                            @forelse ($disponibilidad as $h)
+                                <option value="{{ $h['horario_id'] }}" data-hora="{{ $h['horario'] }}" data-disponibles="{{ $h['disponibles'] }}"
+                                        @disabled($h['disponibles'] <= 0) @selected(old('horario_id') == $h['horario_id'])>
                                     {{ $h['horario'] }} · {{ $h['disponibles'] > 0 ? $h['disponibles'].' lugares' : 'agotado' }}
                                 </option>
-                            @endforeach
+                            @empty
+                                <option value="" data-disponibles="0">Sin salidas este día</option>
+                            @endforelse
                         </select>
-                        @error('horario') <span class="errores">{{ $message }}</span> @enderror
+                        @error('horario_id') <span class="errores">{{ $message }}</span> @enderror
                     </div>
                     <div class="campo">
                         <label for="personas">Personas</label>
-                        <input type="number" id="personas" name="personas" min="1" max="{{ $servicio->cupo }}" value="{{ old('personas', 2) }}" required>
+                        <input type="number" id="personas" name="personas" min="1" max="{{ $actividad->cupo_maximo }}" value="{{ old('personas', 2) }}" required>
                         @error('personas') <span class="errores">{{ $message }}</span> @enderror
                     </div>
                     <div class="campo">
                         <label for="telefono">Teléfono</label>
-                        <input id="telefono" name="telefono" placeholder="10 dígitos" value="{{ old('telefono', auth()->user()->telefono) }}" required>
-                        @error('telefono') <span class="errores">{{ $message }}</span> @enderror
+                        <input id="telefono" value="{{ auth()->user()->telefono }}" readonly disabled>
                     </div>
                     <div class="campo">
                         <label for="nombre">Nombre completo</label>
-                        <input id="nombre" name="nombre" value="{{ old('nombre', auth()->user()->name) }}" required>
-                        @error('nombre') <span class="errores">{{ $message }}</span> @enderror
+                        <input id="nombre" value="{{ auth()->user()->nombre_completo }}" readonly disabled>
                     </div>
                     <div class="campo">
                         <label for="correo">Correo</label>
-                        <input type="email" id="correo" name="correo" value="{{ old('correo', auth()->user()->email) }}" required>
-                        <span class="ayuda">Aquí recibirás tu folio y la confirmación.</span>
-                        @error('correo') <span class="errores">{{ $message }}</span> @enderror
+                        <input type="email" id="correo" value="{{ auth()->user()->email }}" readonly disabled>
+                        <span class="ayuda">Datos de tu cuenta. Aquí recibirás tu folio y la confirmación.</span>
                     </div>
                 </div>
 
-                <div class="aviso"><b>Requisitos:</b> {{ $servicio->requisitos ?: 'Ninguno' }}</div>
+                <div class="aviso"><b>Requisitos:</b> {{ $actividad->requisitos_texto ?: 'Ninguno' }}</div>
 
                 <div class="resumen">
-                    <div class="fila"><span>{{ $servicio->nombre }}</span><span id="res-cantidad">—</span></div>
+                    <div class="fila"><span>{{ $actividad->nombre }}</span><span id="res-cantidad">—</span></div>
                     <div class="fila"><span>Fecha y hora</span><span id="res-fecha">—</span></div>
                     <div class="fila total"><span>Total a pagar</span><span id="res-total">—</span></div>
                 </div>

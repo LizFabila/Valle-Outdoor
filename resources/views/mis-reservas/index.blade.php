@@ -9,15 +9,15 @@
 @section('contenido')
 <section class="pagina">
     <div class="contenedor consulta">
-        <div class="etiqueta-seccion">Hola, {{ auth()->user()->name }}</div>
+        <div class="etiqueta-seccion">Hola, {{ auth()->user()->nombre }}</div>
         <h2 class="titulo">Mis <span class="lima">reservas</span></h2>
 
         @forelse ($reservas as $reserva)
             <a href="{{ $reserva->url_detalle }}" class="fila-reserva">
-                <div class="img" style="background-image:url('{{ $reserva->servicio->imagen_url }}')"></div>
+                <div class="img" style="background-image:url('{{ $reserva->actividad->imagen_url }}')"></div>
                 <div class="datos">
-                    <b>{{ $reserva->servicio->nombre }}</b>
-                    <small>{{ $reserva->folio }} · {{ $reserva->fecha->translatedFormat('d \d\e F Y') }}, {{ $reserva->horario }} · {{ $reserva->personas }} {{ $reserva->personas === 1 ? 'persona' : 'personas' }}</small>
+                    <b>{{ $reserva->actividad->nombre }}</b>
+                    <small>{{ $reserva->folio }} · {{ $reserva->fecha->translatedFormat('d \d\e F Y') }}, {{ $reserva->hora }} · {{ $reserva->cantidad_personas }} {{ $reserva->cantidad_personas === 1 ? 'persona' : 'personas' }}</small>
                 </div>
                 <x-estado-reserva :estado="$reserva->estado" />
             </a>

@@ -42,18 +42,18 @@
                 @forelse ($reservas as $reserva)
                     <tr>
                         <td><b>{{ $reserva->folio }}</b></td>
-                        <td>{{ $reserva->nombre }}<small>{{ $reserva->correo }}</small></td>
+                        <td>{{ $reserva->cliente->nombre_completo }}<small>{{ $reserva->cliente->email }}</small></td>
                         <td>
                             <div class="con-mini">
-                                <div class="miniatura" style="background-image:url('{{ $reserva->servicio->imagen_url }}')"></div>
-                                <div>{{ $reserva->servicio->nombre }}<small>{{ $reserva->personas }} persona(s)</small></div>
+                                <div class="miniatura" style="background-image:url('{{ $reserva->actividad->imagen_url }}')"></div>
+                                <div>{{ $reserva->actividad->nombre }}<small>{{ $reserva->cantidad_personas }} persona(s)</small></div>
                             </div>
                         </td>
-                        <td>{{ $reserva->fecha->translatedFormat('D j \d\e M') }}<small>{{ $reserva->horario }}</small></td>
+                        <td>{{ $reserva->fecha->translatedFormat('D j \d\e M') }}<small>{{ $reserva->hora }}</small></td>
                         <td>{{ pesos($reserva->total) }}</td>
                         <td><x-estado-reserva :estado="$reserva->estado" /></td>
                         <td>
-                            @if ($reserva->tieneComprobante())
+                            @if ($reserva->ultimoPago)
                                 @can('validar', $reserva)
                                     <a href="{{ route('admin.reservas.show', $reserva) }}" class="btn btn-acc btn-chico">Revisar pago</a>
                                 @else

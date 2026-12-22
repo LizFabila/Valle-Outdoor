@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\StoreFotoRequest;
 use App\Http\Requests\Admin\UpdateFotoRequest;
+use App\Models\Categoria;
 use App\Models\FotoGaleria;
 use App\Services\GaleriaService;
 use Illuminate\Http\RedirectResponse;
@@ -20,7 +21,7 @@ class GaleriaController extends Controller
     {
         Gate::authorize('viewAny', FotoGaleria::class);
 
-        return view('admin.galeria.index', ['fotos' => FotoGaleria::ordenadas()->get()]);
+        return view('admin.galeria.index', ['fotos' => FotoGaleria::ordenadas()->with('categoria')->get()]);
     }
 
     public function create(): View
@@ -29,13 +30,13 @@ class GaleriaController extends Controller
 
         return view('admin.galeria.create', [
             'foto' => new FotoGaleria(['visible' => true]),
-            'categorias' => FotoGaleria::CATEGORIAS,
+            'categorias' => Categoria::orderBy('nombre')->get(),
         ]);
     }
 
     public function store(StoreFotoRequest $request): RedirectResponse
     {
-        $this->galeria->subir($request->file('foto'), $request->datosFoto());
+        $this->galeria->subir($request->file('foto'), $request->datosFoto(), $request->user()->id);
 
         return redirect()->route('admin.galeria.index')->with('ok', 'Foto publicada en la galería');
     }
@@ -44,7 +45,7 @@ class GaleriaController extends Controller
     {
         Gate::authorize('update', $foto);
 
-        return view('admin.galeria.edit', ['foto' => $foto, 'categorias' => FotoGaleria::CATEGORIAS]);
+        return view('admin.galeria.edit', ['foto' => $foto, 'categorias' => Categoria::orderBy('nombre')->get()]);
     }
 
     public function update(UpdateFotoRequest $request, FotoGaleria $foto): RedirectResponse

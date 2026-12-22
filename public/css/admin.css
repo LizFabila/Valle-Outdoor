@@ -111,3 +111,23 @@ td small{color:var(--gris);display:block;font-size:.8rem}
 .topbar-acciones{display:flex;gap:.5rem;align-items:center}
 .admin{padding-top:0}
 
+
+/* Días de salida en el formulario de actividades */
+.etiqueta-campo{font-size:.82rem;font-weight:600;color:var(--gris);letter-spacing:.02em}
+.dias-check{display:flex;flex-wrap:wrap;gap:.5rem}
+.dias-check label{display:flex;align-items:center;gap:.4rem;border:1px solid var(--linea);border-radius:999px;padding:.45rem .9rem;cursor:pointer;color:var(--tinta);background:var(--superficie)}
+.dias-check label:has(input:checked){border-color:var(--acc);background:var(--suave)}
+.dias-check input{width:16px;height:16px;accent-color:var(--acc)}
+
+/* Ventana para crear un servicio sin salir de la lista */
+.modal-admin{border:0;border-radius:22px;padding:0;width:min(820px,94vw);max-height:92vh;margin:auto;background:var(--superficie);color:var(--tinta);box-shadow:0 30px 80px rgba(18,48,58,.3)}
+.modal-admin::backdrop{background:rgba(18,48,58,.45);backdrop-filter:blur(3px)}
+.modal-admin[open]{animation:modal-entra .25s cubic-bezier(.2,.8,.2,1)}
+.modal-admin-cab{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;padding:1.5rem 1.8rem 1.1rem;background:var(--superficie);border-bottom:1px solid var(--linea)}
+.modal-admin-cab h3{font-size:1.6rem}
+.modal-admin-cab p{color:var(--gris);font-size:.88rem;margin-top:.2rem}
+.cerrar-modal{width:38px;height:38px;border-radius:50%;border:1px solid var(--linea);background:var(--superficie);font-size:1.4rem;line-height:1;cursor:pointer;color:var(--tinta);flex-shrink:0}
+.cerrar-modal:hover{border-color:var(--acc);color:var(--acc)}
+.modal-admin-cuerpo{padding:1.4rem 1.8rem 1.8rem}
+@keyframes modal-entra{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
+.modal-admin.modal-chico{width:min(520px,94vw)}

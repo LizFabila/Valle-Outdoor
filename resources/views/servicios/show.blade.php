@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('titulo', $servicio->nombre)
+@section('titulo', $actividad->nombre)
 
 @push('estilos')
     <link rel="stylesheet" href="{{ asset('css/reserva.css') }}">
@@ -8,27 +8,27 @@
 
 @section('contenido')
 <section class="pagina-reserva">
-    <div class="fondo" style="background-image:url('{{ $servicio->imagen_url }}')"></div>
+    <div class="fondo" style="background-image:url('{{ $actividad->imagen_url }}')"></div>
 
     <div class="modal modal-detalle">
         <div class="modal-cab">
-            <div class="img" style="background-image:url('{{ $servicio->imagen_url }}')"></div>
-            <h3>{{ $servicio->nombre }}</h3>
+            <div class="img" style="background-image:url('{{ $actividad->imagen_url }}')"></div>
+            <h3>{{ $actividad->nombre }}</h3>
             <a href="{{ route('actividades') }}" class="volver" aria-label="Volver al catálogo">&times;</a>
         </div>
 
         <div class="modal-cuerpo">
             <ul class="datos-actividad">
-                <li><span class="ico" aria-hidden="true">⏱</span><div><small>Duración</small><b>{{ $servicio->duracion }}</b></div></li>
-                <li><span class="ico" aria-hidden="true">👥</span><div><small>Cupo por salida</small><b>Hasta {{ $servicio->cupo }} personas</b></div></li>
-                <li><span class="ico" aria-hidden="true">📍</span><div><small>Punto de encuentro</small><b>Valle de Bravo, Estado de México</b></div></li>
-                <li><span class="ico" aria-hidden="true">🕒</span><div><small>Horarios</small><b>{{ implode(' · ', $servicio->horarios) }}</b></div></li>
-                <li><span class="ico" aria-hidden="true">💵</span><div><small>Precio por persona</small><b>{{ pesos($servicio->precio, false) }}</b></div></li>
+                <li><span class="ico" aria-hidden="true">⏱</span><div><small>Duración</small><b>{{ $actividad->duracion }}</b></div></li>
+                <li><span class="ico" aria-hidden="true">👥</span><div><small>Cupo por salida</small><b>Hasta {{ $actividad->cupo_maximo }} personas</b></div></li>
+                <li><span class="ico" aria-hidden="true">📍</span><div><small>Punto de encuentro</small><b>{{ $actividad->zona?->nombre ?? 'Valle de Bravo' }}, Estado de México</b></div></li>
+                <li><span class="ico" aria-hidden="true">🕒</span><div><small>Horarios</small><b>{{ $actividad->dias_texto }} · {{ implode(' · ', $actividad->horas) }}</b></div></li>
+                <li><span class="ico" aria-hidden="true">💵</span><div><small>Precio por persona</small><b>{{ pesos($actividad->precio, false) }}</b></div></li>
             </ul>
 
             <div class="seccion-detalle">
                 <h4>Qué vas a vivir</h4>
-                <p>{{ $servicio->descripcion }}</p>
+                <p>{{ $actividad->descripcion }}</p>
             </div>
 
             <div class="seccion-detalle">
@@ -40,10 +40,10 @@
                 </ul>
             </div>
 
-            @if ($servicio->requisitos)
+            @if ($actividad->requisitos->isNotEmpty())
                 <div class="seccion-detalle">
                     <h4>Requisitos y recomendaciones</h4>
-                    <p>{{ $servicio->requisitos }}</p>
+                    <p>{{ $actividad->requisitos_texto }}</p>
                     <ul class="lista-ticks">
                         <li>Llega 20 minutos antes del horario que elegiste</li>
                         <li>Ropa cómoda, bloqueador solar y agua</li>
@@ -53,7 +53,7 @@
             @endif
 
             <div class="seccion-detalle">
-                <h4>Disponibilidad para mañana</h4>
+                <h4>Próxima salida{{ $fechaDisponibilidad ? ': '.\Illuminate\Support\Carbon::parse($fechaDisponibilidad)->translatedFormat('l j \d\e F') : '' }}</h4>
                 <div class="horarios-chips">
                     @foreach ($disponibilidadHoy as $h)
                         <span class="chip @if ($h['disponibles'] <= 0) chip-agotado @endif">
@@ -68,10 +68,10 @@
                 <a href="{{ route('actividades') }}" class="btn btn-linea">Ver otras actividades</a>
                 @auth
                     @if (! auth()->user()->esAdmin())
-                        <a href="{{ route('reservas.create', $servicio) }}" class="btn btn-acc">Reservar <span class="flecha">→</span></a>
+                        <a href="{{ route('reservas.create', $actividad) }}" class="btn btn-acc">Reservar <span class="flecha">→</span></a>
                     @endif
                 @else
-                    <a href="{{ route('reservas.create', $servicio) }}" class="btn btn-acc">Reservar <span class="flecha">→</span></a>
+                    <a href="{{ route('reservas.create', $actividad) }}" class="btn btn-acc">Reservar <span class="flecha">→</span></a>
                 @endauth
             </div>
         </div>

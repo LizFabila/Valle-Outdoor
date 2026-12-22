@@ -9,15 +9,16 @@ use Illuminate\Support\Facades\Storage;
 
 class GaleriaService
 {
-    public function subir(UploadedFile $archivo, array $datos): FotoGaleria
+    public function subir(UploadedFile $archivo, array $datos, ?int $autorId = null): FotoGaleria
     {
-        return DB::transaction(function () use ($archivo, $datos) {
+        return DB::transaction(function () use ($archivo, $datos, $autorId) {
             // La foto nueva entra en primer lugar.
             FotoGaleria::query()->increment('orden');
 
             return FotoGaleria::create([
                 ...$datos,
                 'ruta' => $archivo->store('galeria', 'public'),
+                'subida_por' => $autorId,
                 'orden' => 0,
             ]);
         });

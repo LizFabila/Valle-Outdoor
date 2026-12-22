@@ -20,7 +20,7 @@
         <div class="contenedor">
 
             <div class="grid-servicios">
-                @forelse ($servicios as $servicio)
+                @forelse ($actividades as $actividad)
                     @include('actividades._tarjeta')
                 @empty
                     <p class="vacio">Pronto publicaremos nuevas actividades.</p>

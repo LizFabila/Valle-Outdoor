@@ -58,7 +58,10 @@ img{max-width:100%;display:block}
 
 /* ---------- Formularios ---------- */
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
-.campo{display:flex;flex-direction:column;gap:.4rem}
+.campo{display:flex;flex-direction:column;gap:.4rem;min-width:0}
+/* Los campos nunca rebasan su columna (antes se salían del recuadro en "Crear cuenta"). */
+.campo>input,.campo>select,.campo>textarea{width:100%;min-width:0}
+.form-grid>*{min-width:0}
 .campo.ancho{grid-column:1/-1}
 label{font-size:.82rem;font-weight:600;color:var(--gris);letter-spacing:.02em}
 input,select,textarea{font:inherit;padding:.8rem 1rem;border:1px solid var(--linea);border-radius:12px;background:var(--superficie);color:var(--tinta);color-scheme:light}

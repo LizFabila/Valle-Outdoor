@@ -2,12 +2,16 @@
 
 namespace App\Services;
 
-use App\Enums\EstadoReserva;
 use App\Exceptions\SinCupoException;
+use App\Models\Actividad;
+use App\Models\EstadoPago;
+use App\Models\Horario;
+use App\Models\Pago;
 use App\Models\Reserva;
-use App\Models\Servicio;
 use App\Models\User;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 
@@ -23,50 +27,59 @@ class ReservaService
     /** Disco privado: los comprobantes nunca quedan en una URL pública. */
     public const DISCO_COMPROBANTES = 'local';
 
-    public function lugaresOcupados(Servicio $servicio, string $fecha, string $horario): int
+    public function lugaresOcupados(Horario $horario, string $fecha): int
     {
-        return (int) $servicio->reservas()
-            ->whereDate('fecha', $fecha)
-            ->where('horario', $horario)
-            ->where(function ($q) {
-                $q->whereIn('estado', [EstadoReserva::PendienteValidacion->value, EstadoReserva::Confirmada->value])
-                    ->orWhere(fn ($q) => $q->where('estado', EstadoReserva::PendientePago->value)
-                        ->where('apartado_hasta', '>', now()));
-            })
-            ->sum('personas');
+        return (int) $horario->reservas()->whereDate('fecha', $fecha)->ocupanCupo()->sum('cantidad_personas');
     }
 
-    public function lugaresDisponibles(Servicio $servicio, string $fecha, string $horario): int
+    public function lugaresDisponibles(Horario $horario, string $fecha): int
     {
-        return max(0, $servicio->cupo - $this->lugaresOcupados($servicio, $fecha, $horario));
+        return max(0, $horario->actividad->cupo_maximo - $this->lugaresOcupados($horario, $fecha));
     }
 
-    /** Disponibilidad de todos los horarios de un servicio en una fecha. */
-    public function disponibilidad(Servicio $servicio, string $fecha): array
+    /** Salidas de la actividad que caen en el día de la semana de esa fecha. */
+    public function horariosDelDia(Actividad $actividad, string $fecha): Collection
     {
-        return collect($servicio->horarios)
-            ->map(fn (string $h) => ['horario' => $h, 'disponibles' => $this->lugaresDisponibles($servicio, $fecha, $h)])
+        return $actividad->horarios()
+            ->where('activo', true)
+            ->where('dia_semana_id', Carbon::parse($fecha)->isoWeekday())
+            ->get()
+            ->each->setRelation('actividad', $actividad);
+    }
+
+    /** Lugares libres de cada salida en una fecha. */
+    public function disponibilidad(Actividad $actividad, string $fecha): array
+    {
+        return $this->horariosDelDia($actividad, $fecha)
+            ->map(fn (Horario $h) => [
+                'horario_id' => $h->id,
+                'horario' => $h->hora,
+                'disponibles' => $this->lugaresDisponibles($h, $fecha),
+            ])
+            ->values()
             ->all();
     }
 
     /**
-     * Crea la reserva en estado "pendiente de pago" y aparta el lugar.
+     * Crea la reserva y aparta el lugar 24 horas.
      *
      * @throws SinCupoException
      */
-    public function crear(Servicio $servicio, array $datos): Reserva
+    public function crear(Horario $horario, User $cliente, array $datos): Reserva
     {
-        return DB::transaction(function () use ($servicio, $datos) {
-            $disponibles = $this->lugaresDisponibles($servicio, $datos['fecha'], $datos['horario']);
+        return DB::transaction(function () use ($horario, $cliente, $datos) {
+            $disponibles = $this->lugaresDisponibles($horario, $datos['fecha']);
 
             if ($datos['personas'] > $disponibles) {
                 throw new SinCupoException($disponibles);
             }
 
-            $reserva = $servicio->reservas()->create([
-                ...$datos,
-                'total' => $servicio->precio * $datos['personas'],
-                'estado' => EstadoReserva::PendientePago,
+            $reserva = Reserva::create([
+                'usuario_id' => $cliente->id,
+                'horario_id' => $horario->id,
+                'fecha' => $datos['fecha'],
+                'cantidad_personas' => $datos['personas'],
+                'precio_unitario' => $horario->actividad->precio,
                 'apartado_hasta' => now()->addHours(self::HORAS_APARTADO),
             ]);
 
@@ -76,75 +89,47 @@ class ReservaService
         });
     }
 
-    /** Guarda el comprobante y deja la reserva lista para que el admin la revise. */
-    public function adjuntarComprobante(Reserva $reserva, UploadedFile $archivo): Reserva
+    /** Registra un pago nuevo con el comprobante; queda en revisión. */
+    public function adjuntarComprobante(Reserva $reserva, UploadedFile $archivo): Pago
     {
-        if ($reserva->comprobante_ruta) {
-            Storage::disk(self::DISCO_COMPROBANTES)->delete($reserva->comprobante_ruta);
-        }
-
-        $ruta = $archivo->store('comprobantes', self::DISCO_COMPROBANTES);
-
-        $reserva->update([
-            'comprobante_ruta' => $ruta,
-            'comprobante_nombre' => $archivo->getClientOriginalName(),
-            'estado' => EstadoReserva::PendienteValidacion,
-            'motivo_rechazo' => null,
+        $pago = $reserva->pagos()->create([
+            'monto' => $reserva->total,
+            'comprobante_ruta' => $archivo->store('comprobantes', self::DISCO_COMPROBANTES),
+            'comprobante_nombre' => mb_substr($archivo->getClientOriginalName(), 0, 150),
+            'estado_pago_id' => EstadoPago::EN_REVISION,
         ]);
 
         // TODO: enviar correo de "recibimos tu comprobante".
-        return $reserva;
+        return $pago;
     }
 
-    public function confirmarPago(Reserva $reserva, User $admin): Reserva
+    public function confirmarPago(Reserva $reserva, User $admin): void
     {
-        $reserva->update([
-            'estado' => EstadoReserva::Confirmada,
-            'validada_en' => now(),
-            'validada_por' => $admin->id,
-            'motivo_rechazo' => null,
+        $reserva->ultimoPago->update([
+            'estado_pago_id' => EstadoPago::APROBADO,
+            'motivo_rechazo_id' => null,
+            'revisado_por' => $admin->id,
+            'revisado_en' => now(),
         ]);
-
         // TODO: enviar correo de confirmación al cliente.
-        return $reserva;
     }
 
-    public function rechazarPago(Reserva $reserva, User $admin, string $motivo): Reserva
+    public function rechazarPago(Reserva $reserva, User $admin, int $motivoId): void
     {
-        $reserva->update([
-            'estado' => EstadoReserva::Rechazada,
-            'validada_en' => now(),
-            'validada_por' => $admin->id,
-            'motivo_rechazo' => $motivo,
+        $reserva->ultimoPago->update([
+            'estado_pago_id' => EstadoPago::RECHAZADO,
+            'motivo_rechazo_id' => $motivoId,
+            'revisado_por' => $admin->id,
+            'revisado_en' => now(),
         ]);
-
         // TODO: enviar correo con el motivo del rechazo.
-        return $reserva;
     }
 
+    /** "Mi reserva": el correo se compara con el de la cuenta que reservó. */
     public function buscarPorFolioYCorreo(string $folio, string $correo): ?Reserva
     {
         return Reserva::where('folio', strtoupper(trim($folio)))
-            ->whereRaw('LOWER(correo) = ?', [mb_strtolower(trim($correo))])
+            ->whereHas('cliente', fn ($q) => $q->whereRaw('LOWER(email) = ?', [mb_strtolower(trim($correo))]))
             ->first();
     }
-
-    /** Totales para las tarjetas del panel. */
-    public function indicadores(): array
-    {
-        $porEstado = Reserva::selectRaw('estado, COUNT(*) as total')->groupBy('estado')->pluck('total', 'estado');
-
-        return [
-            'por_validar' => (int) ($porEstado[EstadoReserva::PendienteValidacion->value] ?? 0),
-            'sin_comprobante' => (int) ($porEstado[EstadoReserva::PendientePago->value] ?? 0),
-            'confirmadas' => (int) ($porEstado[EstadoReserva::Confirmada->value] ?? 0),
-            'ingresos' => (float) Reserva::where('estado', EstadoReserva::Confirmada)->sum('total'),
-        ];
-    }
-
-    public const MOTIVOS_RECHAZO = [
-        'El monto del comprobante no coincide con el total.',
-        'El comprobante es ilegible.',
-        'No se encontró el depósito en la cuenta.',
-    ];
 }

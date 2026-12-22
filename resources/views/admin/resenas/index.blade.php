@@ -11,12 +11,11 @@
     </div>
 
     @php
-        use App\Enums\EstadoResena;
         $estados = [
             null => ['Todas', 'linea'],
-            EstadoResena::EnRevision->value => ['En revisión', 'linea'],
-            EstadoResena::Publicada->value => ['Publicadas', 'acc'],
-            EstadoResena::Oculta->value => ['Ocultas', 'linea'],
+            'en_revision' => ['En revisión', 'linea'],
+            'publicada' => ['Publicadas', 'acc'],
+            'oculta' => ['Ocultas', 'linea'],
         ];
     @endphp
 
@@ -36,11 +35,11 @@
     <form method="GET" class="filtros-form" action="{{ route('admin.resenas.index') }}">
         <input type="hidden" name="estado" value="{{ $filtros['estado'] ?? '' }}">
         <div class="campo">
-            <label for="f-servicio">Experiencia</label>
-            <select name="servicio" id="f-servicio">
+            <label for="f-actividad">Experiencia</label>
+            <select name="actividad" id="f-actividad">
                 <option value="">Todas</option>
-                @foreach ($servicios as $s)
-                    <option value="{{ $s->id }}" @selected(($filtros['servicio'] ?? null) == $s->id)>{{ $s->nombre }}</option>
+                @foreach ($actividades as $s)
+                    <option value="{{ $s->id }}" @selected(($filtros['actividad'] ?? null) == $s->id)>{{ $s->nombre }}</option>
                 @endforeach
             </select>
         </div>
@@ -57,63 +56,63 @@
     </form>
 
     <div class="lista-resenas-admin">
-        @forelse ($resenas as $resena)
-            @php $estado = $resena->estado; @endphp
+        @forelse ($opiniones as $opinion)
+            @php $estado = $opinion->estado->clave; @endphp
             <article class="resena-admin">
                 <header>
-                    <x-estrellas :valor="$resena->estrellas" />
-                    <span class="badge-estado e-{{ $estado->value }}">{{ $estado->etiqueta() }}</span>
+                    <x-estrellas :valor="$opinion->calificacion" />
+                    <span class="badge-estado e-{{ $estado }}">{{ $opinion->estado->nombre }}</span>
                 </header>
-                <h3>{{ $resena->servicio?->nombre ?? 'Sin actividad' }}</h3>
-                <p class="meta">{{ $resena->nombre }} · {{ $resena->created_at->translatedFormat('j M Y') }}</p>
+                <h3>{{ $opinion->actividad?->nombre ?? 'Sin actividad' }}</h3>
+                <p class="meta">{{ $opinion->nombre }} · {{ $opinion->created_at->translatedFormat('j M Y') }}</p>
 
-                @if ($resena->foto)
-                    <img src="{{ $resena->urlFoto() }}" alt="Foto adjunta por {{ $resena->nombre }}" class="foto-resena">
+                @if ($opinion->foto)
+                    <img src="{{ $opinion->urlFoto() }}" alt="Foto adjunta por {{ $opinion->nombre }}" class="foto-resena">
                 @endif
 
-                <p class="comentario">{{ $resena->comentario }}</p>
+                <p class="comentario">{{ $opinion->comentario }}</p>
 
-                @if ($resena->respuesta)
+                @if ($opinion->respuesta)
                     <div class="respuesta">
                         <b>Respuesta del equipo</b>
-                        <p>{{ $resena->respuesta }}</p>
-                        <small>{{ $resena->respondida_en?->diffForHumans() }}</small>
+                        <p>{{ $opinion->respuesta }}</p>
+                        <small>{{ $opinion->respondida_en?->diffForHumans() }}</small>
                     </div>
                 @endif
 
                 <div class="acciones-resena">
-                    @if ($estado !== EstadoResena::Publicada)
-                        <form method="POST" action="{{ route('admin.resenas.estado', $resena) }}" class="inline">
+                    @if ($estado !== 'publicada')
+                        <form method="POST" action="{{ route('admin.resenas.estado', $opinion) }}" class="inline">
                             @csrf @method('PATCH')
-                            <input type="hidden" name="estado" value="{{ EstadoResena::Publicada->value }}">
+                            <input type="hidden" name="estado" value="publicada">
                             <button type="submit" class="btn btn-acc btn-chico">Publicar</button>
                         </form>
                     @endif
-                    @if ($estado !== EstadoResena::Oculta)
-                        <form method="POST" action="{{ route('admin.resenas.estado', $resena) }}" class="inline">
+                    @if ($estado !== 'oculta')
+                        <form method="POST" action="{{ route('admin.resenas.estado', $opinion) }}" class="inline">
                             @csrf @method('PATCH')
-                            <input type="hidden" name="estado" value="{{ EstadoResena::Oculta->value }}">
+                            <input type="hidden" name="estado" value="oculta">
                             <button type="submit" class="btn btn-linea btn-chico">Ocultar</button>
                         </form>
                     @endif
-                    @if ($estado !== EstadoResena::EnRevision)
-                        <form method="POST" action="{{ route('admin.resenas.estado', $resena) }}" class="inline">
+                    @if ($estado !== 'en_revision')
+                        <form method="POST" action="{{ route('admin.resenas.estado', $opinion) }}" class="inline">
                             @csrf @method('PATCH')
-                            <input type="hidden" name="estado" value="{{ EstadoResena::EnRevision->value }}">
+                            <input type="hidden" name="estado" value="en_revision">
                             <button type="submit" class="btn btn-linea btn-chico">Regresar a revisión</button>
                         </form>
                     @endif
-                    <form method="POST" action="{{ route('admin.resenas.destroy', $resena) }}" class="inline" data-confirmar="¿Eliminar esta reseña? No se puede deshacer.">
+                    <form method="POST" action="{{ route('admin.resenas.destroy', $opinion) }}" class="inline" data-confirmar="¿Eliminar esta reseña? No se puede deshacer.">
                         @csrf @method('DELETE')
                         <button type="submit" class="btn btn-linea btn-chico borrar">Eliminar</button>
                     </form>
-                    <button type="button" class="btn btn-linea btn-chico" data-responder="#r-{{ $resena->id }}">Responder</button>
+                    <button type="button" class="btn btn-linea btn-chico" data-responder="#r-{{ $opinion->id }}">Responder</button>
                 </div>
 
-                <form method="POST" action="{{ route('admin.resenas.responder', $resena) }}" class="form-responder" id="r-{{ $resena->id }}" hidden>
+                <form method="POST" action="{{ route('admin.resenas.responder', $opinion) }}" class="form-responder" id="r-{{ $opinion->id }}" hidden>
                     @csrf @method('PATCH')
-                    <label for="resp-{{ $resena->id }}">Respuesta pública</label>
-                    <textarea name="respuesta" id="resp-{{ $resena->id }}" rows="3" maxlength="800" required placeholder="Gracias por tu visita...">{{ $resena->respuesta }}</textarea>
+                    <label for="resp-{{ $opinion->id }}">Respuesta pública</label>
+                    <textarea name="respuesta" id="resp-{{ $opinion->id }}" rows="3" maxlength="800" required placeholder="Gracias por tu visita...">{{ $opinion->respuesta }}</textarea>
                     <button class="btn btn-acc btn-chico" type="submit">Publicar respuesta</button>
                 </form>
             </article>
@@ -122,7 +121,7 @@
         @endforelse
     </div>
 
-    <div class="paginacion">{{ $resenas->links() }}</div>
+    <div class="paginacion">{{ $opiniones->links() }}</div>
 @endsection
 
 @push('scripts')

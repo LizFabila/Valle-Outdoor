@@ -21,7 +21,7 @@
                 @endif
                 <form method="POST" action="{{ route('logout') }}" class="inline">
                     @csrf
-                    <button type="submit" class="salir-link" title="Cerrar sesión de {{ auth()->user()->name }}">Salir</button>
+                    <button type="submit" class="salir-link" title="Cerrar sesión de {{ auth()->user()->nombre }}">Salir</button>
                 </form>
             @endguest
         </nav>

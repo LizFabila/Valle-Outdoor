@@ -8,13 +8,13 @@
 
 @section('contenido')
 <section class="pagina-reserva">
-    <div class="fondo" style="background-image:url('{{ $reserva->servicio->imagen_url }}')"></div>
+    <div class="fondo" style="background-image:url('{{ $reserva->actividad->imagen_url }}')"></div>
 
     <div class="modal">
         <div class="modal-cab">
-            <div class="img" style="background-image:url('{{ $reserva->servicio->imagen_url }}')"></div>
+            <div class="img" style="background-image:url('{{ $reserva->actividad->imagen_url }}')"></div>
             <small>Reservar</small>
-            <h3>{{ $reserva->servicio->nombre }}</h3>
+            <h3>{{ $reserva->actividad->nombre }}</h3>
         </div>
 
         <div class="modal-cuerpo">

@@ -1,27 +1,28 @@
 @extends('layouts.admin')
 
-@section('titulo', $servicio->nombre)
+@section('titulo', $actividad->nombre)
 
 @section('contenido')
     <a href="{{ route('admin.servicios.index') }}" class="volver-link">← Servicios</a>
     <div class="admin-cab">
-        <div><h2>{{ $servicio->nombre }}</h2><p>{{ $servicio->reservas_count }} {{ Str::plural('reserva', $servicio->reservas_count) }} en total.</p></div>
-        <a href="{{ route('admin.servicios.edit', $servicio) }}" class="btn btn-acc">Editar servicio</a>
+        <div><h2>{{ $actividad->nombre }}</h2><p>{{ $actividad->reservas_count }} {{ Str::plural('reserva', $actividad->reservas_count) }} en total.</p></div>
+        <a href="{{ route('admin.servicios.edit', $actividad) }}" class="btn btn-acc">Editar servicio</a>
     </div>
 
     <div class="ficha">
-        <div class="foto" style="background-image:url('{{ $servicio->imagen_url }}')"></div>
+        <div class="foto" style="background-image:url('{{ $actividad->imagen_url }}')"></div>
         <div>
             <div class="resumen" style="margin-top:0">
-                <div class="fila"><span>Categoría</span><span>{{ $servicio->categoria->etiqueta() }}</span></div>
-                <div class="fila"><span>Duración</span><span>{{ $servicio->duracion }}</span></div>
-                <div class="fila"><span>Cupo por horario</span><span>{{ $servicio->cupo }}</span></div>
-                <div class="fila"><span>Horarios</span><span>{{ implode(', ', $servicio->horarios) }}</span></div>
-                <div class="fila"><span>Visible</span><span>{{ $servicio->activo ? 'Sí' : 'No' }}</span></div>
-                <div class="fila total"><span>Precio por persona</span><span>{{ pesos($servicio->precio) }}</span></div>
+                <div class="fila"><span>Categoría</span><span>{{ $actividad->categoria->nombre }}</span></div>
+                <div class="fila"><span>Zona</span><span>{{ $actividad->zona->nombre }}</span></div>
+                <div class="fila"><span>Duración</span><span>{{ $actividad->duracion }}</span></div>
+                <div class="fila"><span>Cupo por horario</span><span>{{ $actividad->cupo_maximo }}</span></div>
+                <div class="fila"><span>Horarios</span><span>{{ $actividad->dias_texto }} · {{ implode(', ', $actividad->horas) }}</span></div>
+                <div class="fila"><span>Visible</span><span>{{ $actividad->activa ? 'Sí' : 'No' }}</span></div>
+                <div class="fila total"><span>Precio por persona</span><span>{{ pesos($actividad->precio) }}</span></div>
             </div>
-            <p style="color:var(--gris)">{{ $servicio->descripcion }}</p>
-            <p class="aviso"><b>Requisitos:</b> {{ $servicio->requisitos ?: 'Ninguno' }}</p>
+            <p style="color:var(--gris)">{{ $actividad->descripcion }}</p>
+            <p class="aviso"><b>Requisitos:</b> {{ $actividad->requisitos_texto ?: 'Ninguno' }}</p>
         </div>
     </div>
 
@@ -33,9 +34,9 @@
                 @forelse ($proximas as $reserva)
                     <tr>
                         <td><b>{{ $reserva->folio }}</b></td>
-                        <td>{{ $reserva->nombre }}</td>
-                        <td>{{ $reserva->fecha->translatedFormat('D j \d\e M') }} · {{ $reserva->horario }}</td>
-                        <td>{{ $reserva->personas }}</td>
+                        <td>{{ $reserva->cliente->nombre_completo }}</td>
+                        <td>{{ $reserva->fecha->translatedFormat('D j \d\e M') }} · {{ $reserva->hora }}</td>
+                        <td>{{ $reserva->cantidad_personas }}</td>
                         <td><x-estado-reserva :estado="$reserva->estado" /></td>
                     </tr>
                 @empty

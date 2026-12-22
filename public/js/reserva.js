@@ -8,7 +8,7 @@
   const form = document.getElementById('form-reserva');
   if (form) {
     const fecha = form.querySelector('[name=fecha]');
-    const horario = form.querySelector('[name=horario]');
+    const horario = form.querySelector('[name=horario_id]');
     const personas = form.querySelector('[name=personas]');
     const precio = Number(form.dataset.precio);
 
@@ -19,7 +19,7 @@
       const p = Number(personas.value) || 0;
       document.getElementById('res-cantidad').textContent = `${pesos(precio)} × ${p}`;
       document.getElementById('res-fecha').textContent = fecha.value
-        ? `${new Date(fecha.value + 'T12:00').toLocaleDateString('es-MX', { weekday: 'short', day: 'numeric', month: 'short' })} · ${horario.value || '—'}`
+        ? `${new Date(fecha.value + 'T12:00').toLocaleDateString('es-MX', { weekday: 'short', day: 'numeric', month: 'short' })} · ${horario.selectedOptions[0]?.dataset.hora || '—'}`
         : '—';
       document.getElementById('res-total').textContent = pesos(precio * p);
     };
@@ -29,10 +29,13 @@
       const r = await fetch(`${form.dataset.disponibilidad}?fecha=${fecha.value}`, { headers: { Accept: 'application/json' } });
       if (!r.ok) return;
       const datos = await r.json();
-      const elegido = horario.value;
-      horario.innerHTML = datos.map(d =>
-        `<option value="${d.horario}" data-disponibles="${d.disponibles}" ${d.disponibles <= 0 ? 'disabled' : ''} ${d.horario === elegido ? 'selected' : ''}>${d.horario} · ${d.disponibles > 0 ? d.disponibles + ' lugares' : 'agotado'}</option>`
-      ).join('');
+      const elegido = horario.selectedOptions[0]?.dataset.hora;
+      // Cada salida es un registro de "horarios": el value es su id, el texto su hora.
+      horario.innerHTML = datos.length
+        ? datos.map(d =>
+            `<option value="${d.horario_id}" data-hora="${d.horario}" data-disponibles="${d.disponibles}" ${d.disponibles <= 0 ? 'disabled' : ''} ${d.horario === elegido ? 'selected' : ''}>${d.horario} · ${d.disponibles > 0 ? d.disponibles + ' lugares' : 'agotado'}</option>`
+          ).join('')
+        : '<option value="" data-disponibles="0">Sin salidas este día</option>';
       resumen();
     });
 
